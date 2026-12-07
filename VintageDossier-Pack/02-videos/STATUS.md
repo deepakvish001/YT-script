@@ -1,5 +1,5 @@
 # STATUS (Vintage Dossier pack)
-- **Active video:** `indira-1984` → see `02-videos/indira-1984/STATUS.md` (current stage: Stage 3 — Length)
+- **Active video:** `indira-1984` → see `02-videos/indira-1984/STATUS.md` (current stage: Stage 4 — Script)
 - Setup: SETUP OK (2026-12-07). 4 cores, CPU-only, render 0.167 s/frame (≈ 50 min per 10-min video). Web search: working.
 
 ## Stage 1 topic list (shown 2026-12-07; viewer picked #3)
