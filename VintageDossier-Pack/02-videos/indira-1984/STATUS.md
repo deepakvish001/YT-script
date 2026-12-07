@@ -1,5 +1,5 @@
 # STATUS: indira-1984
-- **Current stage: Stage 2 — Research** (done, shown to viewer; waiting for "next" → Stage 3 Length)
+- **Current stage: Stage 3 — Length** (menu shown; recommended 15 or 20 min; waiting for viewer choice)
 - Topic: The Assassination of Indira Gandhi (31 Oct 1984), Operation Blue Star leading up to it.
 
 ## Decisions
