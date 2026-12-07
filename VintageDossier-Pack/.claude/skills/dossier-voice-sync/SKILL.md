@@ -11,5 +11,8 @@ description: Voiceover handling for Vintage Dossier videos - trimming pauses, fo
 - Typewriter labels start ON the word (or 0.1 s after); typing speed `cps` chosen so the label finishes before the next beat.
 - Glides start 0.3-0.5 s before the word that needs the new place, and land on the word.
 - Nothing new appears in the last 0.9 s before the camera leaves a spot.
+- **Hindi / Hinglish voiceover:** pocketsphinx only knows English. Use Whisper word timestamps instead
+  (`pip install faster-whisper`, model `medium`/`large-v3`, `language="hi"`, `word_timestamps=True`), then map the
+  recognized words onto `script_spoken.txt` in order (fuzzy match; fill gaps by interpolation). Same `words.json` output.
 - Without pocketsphinx (install failed): estimate word times by distributing each sentence's words across the speech
   segments between silences (proportional to character count). Tell the viewer sync is approximate.
