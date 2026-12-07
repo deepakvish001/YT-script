@@ -1,5 +1,5 @@
 # STATUS: indira-1984
-- **Current stage: Stage 4 — Script** (done, shown; waiting for "next" → Stage 5 Shot & asset list)
+- **Current stage: Stage 5 — Shot & asset list** (done, shown; waiting for "next" → Stage 6 Collect material)
 - Topic: The Assassination of Indira Gandhi (31 Oct 1984), Operation Blue Star leading up to it.
 
 ## Decisions
@@ -12,5 +12,6 @@
 
 ## Files
 - `script.md` — narration (Professor Mode, 13 chapters, 3 mid-roll slots), VO instructions, titles, thumbnail, chapters, sources.
+- `assets.md` — beat sheet, A/B/C/D lists (25 downloads incl. 3 optional, 9 AI prompts), sensitivity + map rules.
 - `script_spoken.txt` — 3,027 spoken words (numbers in Hindi words) → read this for the voiceover.
 - `research.md` — summary, timeline (lon/lat), people, numbers, disputed points, sources.
