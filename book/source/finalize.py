@@ -21,45 +21,40 @@ def roman(n):
     return r
 
 FRONT_CSS = main_css + """
-@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 400 9pt 'LIT'; color: #000; } }
+@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 500 10pt 'LIT'; color: #000; } }
 @page plain { @top-center { content: none; } @bottom-center { content: none; } }
 body { string-set: booktitle ""; }
 .plain { page: plain; }
 .front { page: front; }
-.titlepage { break-after: page; padding-top: 1.0in; height: 6.3in; position: relative; text-align: center; }
-.titlepage .t { font: 700 27pt/1.15 'LIT'; margin: 0; }
-.titlepage .rule { width: 0.8in; border-top: 1.2pt solid #000; margin: 0.25in auto 0.2in; }
-.titlepage .s { font-style: italic; font-size: 13pt; }
+.titlepage { break-after: page; padding-top: 1.1in; height: 6.2in; position: relative; text-align: center; }
+.titlepage .t { font: 700 28pt/1.2 'LIT'; margin: 0; }
+.titlepage .s { font-style: italic; font-size: 13.5pt; margin-top: 0.35in; }
 .titlepage .a { position: absolute; bottom: 0.7in; left: 0; right: 0; text-align: center; }
-.titlepage .a .n { font: 700 12.5pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }
-.titlepage .a .r { font: italic 400 10pt 'LIT'; margin-top: 0.05in; }
-.titlepage .pub { position: absolute; bottom: 0.1in; left: 0; right: 0; text-align: center; font: 500 8pt 'LIT'; letter-spacing: 0.24em; text-transform: uppercase; }
-.copyright { break-after: page; height: 7.5in; position: relative; font-size: 8.2pt; line-height: 1.42; }
-.copyright .ded { text-align: center; font-style: italic; font-size: 11pt; line-height: 1.55; padding-top: 0.5in; }
-.copyright .ded p { text-align: center; text-indent: 0 !important; margin-bottom: 0.5em; }
-.copyright .legal { position: absolute; bottom: 0; left: 0; right: 0; }
-.copyright .legal p { text-align: left; margin: 0 0 0.55em; text-indent: 0 !important; }
-.copyright .ct { font-weight: 700; font-size: 8.8pt; margin-bottom: 0.1em !important; }
+.titlepage .a .n { font: 700 13pt 'LIT'; letter-spacing: 0.18em; text-transform: uppercase; }
+.titlepage .a .r { font: italic 500 10.5pt 'LIT'; margin-top: 0.06in; }
+.titlepage .pub { position: absolute; bottom: 0.1in; left: 0; right: 0; text-align: center; font: 600 8.5pt 'LIT'; letter-spacing: 0.22em; text-transform: uppercase; }
+.dedication { break-after: page; padding-top: 2.2in; text-align: center; font-style: italic; font-size: 12pt; line-height: 1.6; }
+.dedication p { text-align: center; }
+.copyright { break-after: page; padding-top: 0.2in; font-size: 9pt; line-height: 1.5; }
+.copyright p { text-align: left; margin: 0 0 0.8em; }
+.copyright .ct { font-weight: 700; font-size: 10pt; }
 .toc { break-before: page; }
-.toc h1, .fm h1 { font: 700 16.5pt/1.2 'LIT'; margin: 0 0 0.35em; padding-top: 0.45em; border-top: 0.6pt solid #000; bookmark-level: none; }
-.toc .p { font: 700 7.6pt 'LIT'; letter-spacing: 0.22em; text-transform: uppercase; margin: 0.6em 0 0.12em; break-after: avoid; }
-.toc .row { margin: 0; text-align: left; line-height: 1.32; text-indent: 0 !important; }
-.toc .row::after { content: leader(". ") attr(data-p); font: 400 9.2pt 'LIT'; }
-.toc .ch { font: 700 9.6pt 'LIT'; margin-top: 0.15em; }
-.toc .ch .num { display: inline-block; width: 1.7em; }
-.toc .sec { font: 400 8.8pt 'LIT'; padding-left: 1.7em; }
-.toc .fmrow { font: 400 9.6pt 'LIT'; }
-.fm#preface { break-before: page; }
-.fm#howto { margin-top: 1.4em; }
+.toc h1, .fm h1 { font: 700 21pt/1.2 'LIT'; margin: 0 0 0.3in; padding-top: 0.45in; bookmark-level: none; }
+.toc .p { font: 700 8.5pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; margin: 0.9em 0 0.2em; break-after: avoid; }
+.toc .row { margin: 0; text-align: left; line-height: 1.45; }
+.toc .row::after { content: leader(". ") attr(data-p); font: 500 10pt 'LIT'; }
+.toc .ch { font: 700 10.4pt 'LIT'; margin-top: 0.2em; }
+.toc .ch .num { display: inline-block; width: 1.8em; }
+.toc .sec { font: 500 9.8pt 'LIT'; padding-left: 1.8em; }
+.toc .fmrow { font: 500 10.4pt 'LIT'; }
+.fm { break-before: page; }
 .fm h1 { string-set: none; }
-.fm h1 + p { text-indent: 0; }
 .fm p { text-align: justify; }
-.fm .leadin { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 8.8pt; }
-.fm .sig { text-align: right; font-style: italic; margin-top: 0.6em; text-indent: 0 !important; }
-.fm dl { margin: 0.4em 0 0.6em; }
-.fm dt { font-weight: 700; margin-top: 0.35em; }
-.fm dd { margin: 0 0 0 1.1em; }
-.fm dl + p { text-indent: 0; }
+.fm .leadin { font-weight: 700; }
+.fm .sig { text-align: right; font-style: italic; margin-top: 1em; }
+.fm dl { margin: 0 0 0.8em; }
+.fm dt { font-weight: 700; margin-top: 0.6em; }
+.fm dd { margin: 0.1em 0 0 0; text-align: justify; }
 """
 
 def link(id_):
@@ -118,14 +113,11 @@ def front_html(fpages):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{FRONT_CSS}</style></head><body>
 <section class="titlepage plain">
   <div class="t">Decode Your<br>Coding Interview</div>
-  <div class="rule"></div>
   <div class="s">{SUB}</div>
   <div class="a"><div class="n">{AUTHOR}</div><div class="r">Founder, Parikshaa AI</div></div>
   <div class="pub">Varanasi &nbsp;·&nbsp; India</div>
 </section>
 <section class="copyright plain">
-<div class="ded"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></div>
-<div class="legal">
 <p class="ct">{TITLE}: {SUB}</p>
 <p>Copyright &copy; 2026 Deepak Vishwakarma. All rights reserved.</p>
 <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the prior written permission of the author, except for brief quotations in reviews and articles.</p>
@@ -133,8 +125,8 @@ def front_html(fpages):
 <p>Company and product names mentioned in this book, including Google, Microsoft, Amazon, ShareChat, LeetCode, HackerRank and others, are trademarks of their respective owners. They are used for identification only and do not imply any affiliation or endorsement.</p>
 <p>First edition, December 2026<br>Published by the author, Varanasi, Uttar Pradesh, India<br>www.parikshaa.org</p>
 <p>Set in Literata and JetBrains Mono.</p>
-</div>
 </section>
+<section class="dedication plain"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></section>
 {toc_html(fpages)}
 {PREFACE}
 {HOWTO}
@@ -155,7 +147,7 @@ html, body { margin: 0; }
 .lab { position: absolute; left: 0.75in; right: 0.6in; top: 0.85in; font: 600 6.9pt 'LIT'; letter-spacing: 0.2em; white-space: nowrap; text-transform: uppercase; color: %(GOLD)s; }
 .t { position: absolute; left: 0.72in; right: 0.5in; top: 2.25in; font: 700 44pt/1.08 'LIT'; color: %(PAPER)s; letter-spacing: -0.01em; }
 .rule { position: absolute; left: 0.75in; top: 5.0in; width: 0.9in; height: 1.6pt; background: %(GOLD)s; }
-.s { position: absolute; left: 0.75in; right: 0.75in; top: 5.22in; font: italic 400 15pt/1.35 'LIT'; color: %(SOFT)s; }
+.s { position: absolute; left: 0.75in; right: 0.75in; top: 5.0in; font: italic 400 15pt/1.35 'LIT'; color: %(SOFT)s; }
 .a { position: absolute; left: 0.75in; bottom: 1.12in; font: 600 13.5pt 'LIT'; letter-spacing: 0.24em; text-transform: uppercase; color: %(PAPER)s; }
 .ar { position: absolute; left: 0.75in; bottom: 0.82in; font: italic 400 9.6pt 'LIT'; color: %(GOLD)s; }
 .bk .q { position: absolute; left: 0.75in; right: 0.75in; top: 0.85in; font: 700 15.5pt/1.3 'LIT'; color: %(PAPER)s; }
@@ -165,7 +157,7 @@ html, body { margin: 0; }
 .bk ul { margin: 0.1em 0 0.7em; padding-left: 1em; }
 .bk li { margin: 0 0 0.2em; }
 .bk li::marker { color: %(GOLD)s; }
-.bk .au { position: absolute; left: 0.75in; right: 0.75in; bottom: 1.15in; border-top: 0.6pt solid %(GOLD)s; padding-top: 0.14in; font: 400 8.8pt/1.5 'LIT'; color: %(SOFT)s; }
+.bk .au { position: absolute; left: 0.75in; right: 0.75in; bottom: 1.15in; padding-top: 0; font: 400 8.8pt/1.5 'LIT'; color: %(SOFT)s; }
 .bk .au b { color: %(PAPER)s; font-weight: 600; }
 .bk .links { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.72in; font: 600 7.6pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; color: %(GOLD)s; }
 .wrap { position: relative; background: %(INK)s; overflow: hidden; }
@@ -179,7 +171,6 @@ html, body { margin: 0; }
 COVER = """<div class="cv"><div class="frame"></div>
 <div class="lab">A science-of-learning approach to tech interviews</div>
 <div class="t">Decode<br>Your Coding<br>Interview</div>
-<div class="rule"></div>
 <div class="s">Master the Skills,<br>Land Your Dream Job</div>
 <div class="a">Deepak Vishwakarma</div>
 <div class="ar">Founder, Parikshaa AI &nbsp;·&nbsp; Mentor to 10,000+ students</div>
@@ -187,7 +178,6 @@ COVER = """<div class="cv"><div class="frame"></div>
 
 BACK = """<div class="cv bk"><div class="frame"></div>
 <div class="q">Most interview books hand you answers.<br>This one teaches you how to find them.</div>
-<div class="qr"></div>
 <div class="body">
 <p>You have solved hundreds of problems, yet a new question in a real interview still makes your mind go blank. The problem is not how much you know. It is that you have no method for the questions you haven&rsquo;t seen before.</p>
 <p><em>Decode Your Coding Interview</em> gives you that method. Built on the science of learning and the four classic steps of problem-solving, it shows you how to:</p>

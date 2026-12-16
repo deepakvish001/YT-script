@@ -4,7 +4,7 @@
 |---|---|
 | `Decode_Your_Coding_Interview_eBook.pdf` | Sell / share as PDF (Topmate, Gumroad, website). Includes front + back cover, clickable Contents, PDF bookmarks. |
 | `Decode_Your_Coding_Interview_Print_Interior.pdf` | Print interior (6 × 9 in trade paperback, mirrored margins, fonts embedded). Upload as the manuscript on KDP / Notion Press / Pothi. |
-| `Decode_Your_Coding_Interview_Print_Cover_Wrap.pdf` | Full print cover (back + spine + front, 0.125 in bleed). Spine sized for 141 pages on white paper; regenerate if the page count changes. |
+| `Decode_Your_Coding_Interview_Print_Cover_Wrap.pdf` | Full print cover (back + spine + front, 0.125 in bleed). Spine sized for 198 pages (0.446 in) on white paper; regenerate if the page count changes. |
 | `Cover_Front.png`, `Cover_Back.png` | 300 dpi cover images for store listings and social posts. |
 
 Before publishing: add an ISBN to the copyright page if your platform gives you one, and re-check the dates in the Preface.
