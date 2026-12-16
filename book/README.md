@@ -1,0 +1,12 @@
+# Decode Your Coding Interview — launch files
+
+| File | Use |
+|---|---|
+| `Decode_Your_Coding_Interview_eBook.pdf` | Sell / share as PDF (Topmate, Gumroad, website). Includes front + back cover, clickable Contents, PDF bookmarks. |
+| `Decode_Your_Coding_Interview_Print_Interior.pdf` | Print interior (7 × 10 in, mirrored margins, fonts embedded). Upload as the manuscript on KDP / Notion Press / Pothi. |
+| `Cover_Front.png`, `Cover_Back.png` | 300 dpi cover images for store listings and social posts. |
+
+Before publishing: add an ISBN to the copyright page if your platform gives you one, and re-check the dates in the Preface.
+
+`source/` holds the extracted book content (`blocks.json`, figures) and the scripts that typeset it
+(`build.py` → body, `finalize.py` → front matter, cover, contents, merge). Text edits live in the `EDITS` list in `build.py`.
