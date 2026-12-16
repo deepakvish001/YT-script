@@ -9,6 +9,15 @@ import pymupdf as fitz
 S = "/tmp/claude-0/s/170451635683/scratchpad"
 B = S + "/build"
 blocks = json.load(open(B + "/blocks.json"))
+import sys
+sys.path.insert(0, S)
+from overrides import OV, HEAD_RENAME_EXTRA, CHAPTER_RENAME
+for _i, _v in OV.items():
+    if _v is None:
+        blocks[_i]["k"] = "skip"
+    else:
+        blocks[_i]["html"] = _v
+        blocks[_i]["text"] = re.sub("<[^>]+>", "", _v)
 
 TITLE = "Decode Your Coding Interview"
 SUB = "Master the Skills, Land Your Dream Job"
@@ -37,6 +46,8 @@ EDITS = [
     (r"following the steps in the Algorithm Practice Process section", "following the steps in Chapter 6"),
     (r"Follow the advice given in The System Design Interview section\.", "Follow the advice given in Part IV."),
     (r"with the provided course examples", "with the worked examples in Part III"),
+    (r"Let's dive a little more into the details", "Let's look more closely at the details"),
+    (r"^Cool\. We sorted", "Good. We sorted"),
     (r"This set of articles I authored covers", "A set of articles covering"),
     (r"\bdelves into\b", "goes into"),
     (r"\bdelve into\b", "dig into"),
@@ -51,6 +62,8 @@ HEAD_RENAME = {
     "Unveiling the Solution:": "Finding the Solution:",
     "The Basic of Practice": "The Basics of Practice",
 }
+
+HEAD_RENAME.update(HEAD_RENAME_EXTRA)
 
 def edit(h):
     for a, b in EDITS:
@@ -86,6 +99,8 @@ CHAPTERS = {  # heading text -> chapter title
 KEEP_AS_SECTION = {"Mastering Problem Understanding: Your Game-Changing First Step"}
 PROBLEMS = {"Two Sum", "Missing Numbers", "Obstacle Grid", "Rotate List", "No Repeating Characters", "Point To Next", "Jump Game"}
 CANON = {"Understand The Problem", "Coming Up With The Solution", "Can we do better?", "Writing The Solution", "Testing / Reflection"}
+
+CHAPTERS.update(CHAPTER_RENAME)
 
 def norm(t):
     return re.sub(r"\s+", " ", t.replace("\xa0", " ")).strip()
@@ -183,6 +198,8 @@ def emit_li(b):
 first = True
 for i, b in enumerate(blocks):
     k = b["k"]
+    if k == "skip":
+        continue
     if first:
         new_chapter("Introduction", PARTS["__start__"])
         first = False
@@ -243,7 +260,7 @@ for i, b in enumerate(blocks):
         continue
     if k == "p":
         h = edit(b["html"])
-        if h.startswith("Congratulations on completing this comprehensive guide"):
+        if h.startswith("Congratulations on completing"):
             in_closing = True
         if in_closing:
             closing.append(h)

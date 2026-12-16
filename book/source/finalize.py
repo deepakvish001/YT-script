@@ -96,7 +96,7 @@ PREFACE = """
 
 HOWTO = """
 <section class="fm front" id="howto"><h1>How to Use This Book</h1>
-<p>The book is organised in five parts. You can read it front to back, but each part also stands on its own.</p>
+<p>The book is organized in five parts. You can read it front to back, but each part also stands on its own.</p>
 <dl>
 <dt>Part I &middot; Foundations</dt><dd>How learning works, what a tech interview looks like from the first recruiter call to the onsite rounds, and the vocabulary of data structures and algorithms you need to own.</dd>
 <dt>Part II &middot; The Problem-Solving Method</dt><dd>The four steps: understand the problem, devise a plan, carry it out, and look back. Then a practice blueprint that uses spaced repetition and reflection so the method sticks.</dd>
@@ -104,7 +104,7 @@ HOWTO = """
 <dt>Part IV &middot; System Design Interviews</dt><dd>How to approach open-ended design questions and keep the conversation structured.</dd>
 <dt>Part V &middot; Practice, Plans and Resources</dt><dd>A checklist, a sample weekly schedule, curated question lists and further reading.</dd>
 </dl>
-<p><strong>A few suggestions.</strong> Don&rsquo;t try to read this in one sitting. In Part III, stop when you reach a problem statement and attempt it yourself for twenty to thirty minutes before reading on; you will learn far more from your own wrong turns than from mine. Most code is in Python because it reads almost like pseudocode, but practise in the language you will use in the interview. Come back to each worked problem a week later and solve it again from a blank page. And keep a notebook of every mistake you make, because that notebook will become the most valuable book you own.</p>
+<p><strong>A few suggestions.</strong> Don&rsquo;t try to read this in one sitting. In Part III, stop when you reach a problem statement and attempt it yourself for twenty to thirty minutes before reading on; you will learn far more from your own wrong turns than from mine. Most code is in Python because it reads almost like pseudocode, but practice in the language you will use in the interview. Come back to each worked problem a week later and solve it again from a blank page. And keep a notebook of every mistake you make, because that notebook will become the most valuable book you own.</p>
 <p><strong>Conventions.</strong> Code and identifiers appear in <code>monospace</code>. Shaded boxes marked <span class="note-label">Note</span> contain tips and warnings worth pausing on.</p>
 </section>
 """
@@ -186,9 +186,9 @@ BACK = """<div class="cv bk"><div class="frame"></div>
 <li>move from a brute-force idea to an optimal solution, one observation at a time</li>
 <li>work through seven complete problems, wrong turns included</li>
 <li>handle system design rounds with a clear structure</li>
-<li>practise with spaced repetition so you remember what you learn</li>
+<li>practice with spaced repetition so you remember what you learn</li>
 </ul>
-<p>Whether you are preparing for your first campus placement or your next big move, this book will change the way you practise.</p>
+<p>Whether you are preparing for your first campus placement or your next big move, this book will change the way you practice.</p>
 </div>
 <div class="au"><b>Deepak Vishwakarma</b> grew up in Varanasi and studied Computer Science at Lovely Professional University in Punjab. He is the founder of Parikshaa AI, has written for GeeksforGeeks, set problems for HackerEarth, led content at Unstop and Scaler, and mentored more than 10,000 students. In 2020 his ShareChat internship offer was withdrawn during the pandemic. This book is what he learned after that.</div>
 <div class="links">parikshaa.org &nbsp;·&nbsp; topmate.io/deepakvish001</div>
