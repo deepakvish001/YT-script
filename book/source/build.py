@@ -129,18 +129,19 @@ def new_chapter(title, part=None):
     if part:
         pid = f"part-{part[0]}"
         out.append(f'<section class="part" id="{pid}"><div class="part-label">Part {part[0]}</div>'
-                   f'<h1 class="part-title">{html.escape(part[1])}</h1><p class="part-blurb">{html.escape(part[2])}</p></section>')
+                   f'<h1 class="part-title">{html.escape(part[1])}</h1><div class="orn"></div><p class="part-blurb">{html.escape(part[2])}</p><!--INPART:{pid}--></section>')
         parts_seen.append({"num": part[0], "title": part[1], "id": pid, "chapters": []})
     chap_no += 1
     cid = f"ch-{chap_no}"
     out.append(f'<section class="chapter" id="{cid}"><div class="chap-label">Chapter {chap_no}</div>'
-               f'<h1 class="chap-title">{html.escape(title)}</h1></section>')
+               f'<h1 class="chap-title">{html.escape(title)}</h1><div class="orn"></div><!--INCH:{cid}--></section>')
     parts_seen[-1]["chapters"].append({"num": chap_no, "title": title, "id": cid, "sections": []})
     state["chapter"] = title
 
 sec_no = 0
 def heading(level, text, inner=None):
     global sec_no
+    state["fresh"] = False
     close_lists(); close_quote()
     text = norm(text)
     if text in HEAD_RENAME:
@@ -191,13 +192,14 @@ for i, b in enumerate(blocks):
             title = CHAPTERS[t] or t
             new_chapter(title, PARTS.get(t))
             state["problem"] = t in PROBLEMS
+            state["fresh"] = t in PROBLEMS
             if t in KEEP_AS_SECTION:
                 heading(2, t)
             continue
         if state["problem"]:
             if k == "h2" and t in CANON:
                 heading(2, t)
-            elif k == "h3" and t.startswith("Given"):
+            elif k == "h3" and (t.startswith("Given") or t.startswith("Example")):
                 close_lists(); out.append(f'<p class="problem-statement">{html.escape(t)}</p>')
             else:
                 heading(4, t, edit(b["html"]))
@@ -244,6 +246,9 @@ for i, b in enumerate(blocks):
             out.append(f'<p class="li-p">{h}</p>')
             continue
         close_lists(); close_quote()
+        if state.get("fresh") and (h.startswith("<strong>") or h.strip().startswith("Example")):
+            out.append(f'<p class="problem-statement">{h}</p>')
+            continue
         # bold-only short lines act as run-in headings
         if re.fullmatch(r"<strong>[^<]{2,80}</strong>", h.strip()) and h.strip().endswith(":</strong>"):
             out.append(f'<p class="runin">{h}</p>')
@@ -281,9 +286,25 @@ def polish(h):
         res.append(html.escape(t, quote=False))
     return "".join(res)
 
-body_html = polish(body_html)
+def fill_placeholders(h):
+    for p in parts_seen:
+        items = "".join(f'<li><span class="pc">Chapter {c["num"]}</span>{html.escape(c["title"])}</li>' for c in p["chapters"])
+        h = h.replace(f"<!--INPART:{p['id']}-->", f'<ul class="inpart">{items}</ul>')
+        for c in p["chapters"]:
+            if p["num"] == "III":
+                box = ('<div class="inthis"><div class="inthis-h">How this chapter works</div>'
+                       '<p>1. Understand the problem &nbsp;·&nbsp; 2. Come up with a solution &nbsp;·&nbsp; 3. Write the solution &nbsp;·&nbsp; 4. Test and reflect</p></div>')
+            elif len(c["sections"]) >= 2:
+                lis = "".join(f'<li>{html.escape(html.unescape(x["title"]).rstrip(":"))}</li>' for x in c["sections"])
+                box = f'<div class="inthis"><div class="inthis-h">In this chapter</div><ul>{lis}</ul></div>'
+            else:
+                box = ""
+            h = h.replace(f"<!--INCH:{c['id']}-->", box)
+    return h
+
+body_html = polish(fill_placeholders(body_html))
 # ------------------------------------------------------------------ back matter
-SIGNOFF = '<p class="signoff">Deepak Vishwakarma<br>Jabalpur, December 2026</p>'
+SIGNOFF = '<p class="signoff">Deepak Vishwakarma<br>Varanasi, December 2026</p>'
 back = f"""
 <section class="backmatter" id="closing"><h1 class="bm-title">Closing Words</h1>
 {''.join(f'<p>{c}</p>' for c in closing)}
@@ -301,7 +322,7 @@ back = f"""
 <p class="lead"><strong>Deepak Vishwakarma</strong> is the founder of Parikshaa AI, an AI-powered assessment and proctoring platform that helps engineering colleges run coding tests, skill assessments and campus placement drives. He also leads technical training at Baderia Global Institute of Engineering &amp; Management in Jabalpur, where he teaches data structures and algorithms, full-stack development, AI/ML and generative AI, and leads a team of trainers.</p>
 <p>Over more than seven years he has worked on both sides of technical hiring and education. He wrote over 150 articles and editorials for GeeksforGeeks, where he was named Best Technical Content Writer in 2021; set DSA and competitive programming problems for HackerEarth; led a team of more than 100 contributors as Technical Content Lead at Unstop; taught Java, DSA and web development as a Subject Matter Expert with upGrad; and managed content for InterviewBit and Scaler Topics as a Product Manager at Scaler. Before Parikshaa AI, he founded ByteSkill, an EdTech venture that partnered with more than ten colleges.</p>
 <p>He has mentored more than 10,000 students, run workshops in over 200 colleges, and written more than 500 DSA problems. Students he mentors have reached the Grand Finale of the Meta AI Hackathon, qualified for Google Summer of Code, and competed in ACM ICPC. In 2026 he was ranked #44 in Topmate&rsquo;s Top 100 Creators of the Year and featured on a billboard in Times Square, New York.</p>
-<p>He holds a B.Tech (Honours) in Computer Science and Engineering from Lovely Professional University and an MS in Machine Learning from the Georgia Institute of Technology.</p>
+<p>Deepak is from Varanasi, Uttar Pradesh. He left home to study engineering at Lovely Professional University in Phagwara, Punjab, where he earned a B.Tech (Honours) in Computer Science and Engineering in 2019, and later completed an MS in Machine Learning at the Georgia Institute of Technology.</p>
 <p>In 2020 he received an SDE internship offer from ShareChat that was withdrawn during the COVID-19 pandemic, the story that opens this book.</p>
 <div class="connect">
 <div class="connect-h">Stay in touch</div>
@@ -318,99 +339,108 @@ back = f"""
 # ------------------------------------------------------------------ CSS
 FONTS = S + "/fonts/package/files"
 CSS = f"""
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }}
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }}
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }}
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-600-italic.woff2'); font-weight: 600; font-style: italic; }}
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }}
-@font-face {{ font-family: 'SS4'; src: url('{FONTS}/source-serif-4-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-500-normal.woff2'); font-weight: 500; font-style: normal; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-500-italic.woff2'); font-weight: 500; font-style: italic; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-600-italic.woff2'); font-weight: 600; font-style: italic; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }}
+@font-face {{ font-family: 'EBG'; src: url('{S}/fonts/ebg/files/eb-garamond-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }}
 
-:root {{ --ink: #1b1b1b; --accent: #9c3d1c; --muted: #6b6760; --rule: #d9d4ca; --shade: #f6f3ec; }}
+:root {{ --ink: #161616; --accent: #7b2d26; --muted: #5d5850; --rule: #b9b2a5; --shade: #f4f2ee; }}
 @page {{
-  size: 7in 10in;
-  margin: 0.9in 0.75in 0.85in 0.9in;
-  @bottom-right {{ content: counter(page); font: 400 8.5pt 'Inter'; color: #555; }}
+  size: 6in 9in;
+  margin: 0.78in 0.62in 0.8in 0.82in;
+  @top-center {{ content: string(chapter, first-except); font: italic 400 9.5pt 'EBG'; color: #333; }}
+  @bottom-center {{ content: counter(page); font: 400 10pt 'EBG'; color: #222; }}
 }}
 @page :left {{
-  margin: 0.9in 0.9in 0.85in 0.75in;
-  @top-left {{ content: string(booktitle); font: 500 7.5pt 'Inter'; letter-spacing: 0.12em; text-transform: uppercase; color: #777; }}
-  @bottom-left {{ content: counter(page); font: 400 8.5pt 'Inter'; color: #555; }}
-  @bottom-right {{ content: none; }}
+  margin: 0.78in 0.82in 0.8in 0.62in;
+  @top-center {{ content: string(booktitle); font: 400 8pt 'EBG'; letter-spacing: 0.16em; text-transform: uppercase; color: #333; }}
 }}
-@page :right {{
-  @top-right {{ content: string(chapter, first-except); font: 500 7.5pt 'Inter'; letter-spacing: 0.12em; text-transform: uppercase; color: #777; }}
-}}
-@page :blank {{ @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
-@page opener {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
+@page :blank {{ @top-center {{ content: none }} @bottom-center {{ content: none }} }}
+@page opener {{ @top-center {{ content: none }} @bottom-center {{ content: none }} }}
 
-html {{ font-family: 'SS4', serif; font-size: 10.4pt; line-height: 1.5; color: var(--ink);
+html {{ font-family: 'EBG', serif; font-size: 11.6pt; line-height: 1.38; color: var(--ink);
        hyphens: auto; hyphenate-character: "-"; hyphenate-limit-chars: 6 3 3; font-variant-ligatures: common-ligatures; }}
 body {{ string-set: booktitle "{TITLE}"; }}
-p {{ margin: 0 0 0.62em; text-align: justify; orphans: 2; widows: 2; }}
+p {{ margin: 0; text-align: justify; orphans: 2; widows: 2; }}
+p + p {{ text-indent: 1.3em; }}
 strong {{ font-weight: 600; }}
-code {{ font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: #f1ede4; padding: 0.04em 0.28em; border-radius: 2px; color: #7a2e13; hyphens: none; }}
+code {{ font-family: 'JetBrains Mono', monospace; font-size: 0.72em; hyphens: none; }}
 a {{ color: inherit; text-decoration: none; }}
 
-/* parts and chapters */
-section.part {{ page: opener; break-before: right; break-after: page; padding-top: 2.4in; string-set: chapter ""; }}
-.part-label {{ font: 500 9pt 'Inter'; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }}
-h1.part-title {{ font: 700 30pt/1.1 'Inter'; letter-spacing: -0.02em; margin: 0.25in 0 0.25in; bookmark-level: 1; }}
-.part-blurb {{ font-style: italic; font-size: 11.5pt; color: var(--muted); max-width: 4in; text-align: left; border-top: 1.5pt solid var(--ink); padding-top: 0.18in; }}
-section.chapter {{ break-before: page; padding-top: 1.1in; margin-bottom: 0.35in; }}
-.chap-label {{ font: 500 8.5pt 'Inter'; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }}
-h1.chap-title {{ font: 700 24pt/1.15 'Inter'; letter-spacing: -0.015em; margin: 0.12in 0 0; padding-bottom: 0.2in; border-bottom: 0.75pt solid var(--rule);
-                 string-set: chapter content(); bookmark-level: 2; }}
-h2 {{ font: 600 13.5pt/1.25 'Inter'; margin: 1.35em 0 0.5em; letter-spacing: -0.005em; break-after: avoid; bookmark-level: 3; }}
-h3 {{ font: 600 11pt/1.3 'Inter'; margin: 1.1em 0 0.4em; break-after: avoid; bookmark-level: none; color: #2a2a2a; }}
-h4 {{ font: 600 10.4pt/1.35 'SS4'; font-style: italic; margin: 1em 0 0.35em; break-after: avoid; bookmark-level: none; color: #2a2a2a; }}
-h4 code {{ font-style: normal; }}
-section.chapter + h2 {{ margin-top: 0; }}
-p.runin {{ margin-top: 0.9em; break-after: avoid; text-align: left; }}
-p.problem-statement {{ font-weight: 600; }}
+/* parts */
+section.part {{ page: opener; break-before: right; break-after: page; padding-top: 1.55in; text-align: center; string-set: chapter ""; }}
+.part-label {{ font: 400 10pt 'EBG'; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }}
+h1.part-title {{ font: 500 26pt/1.15 'EBG'; margin: 0.14in 0 0; bookmark-level: 1; }}
+.orn {{ width: 0.9in; height: 0; border-top: 0.6pt solid var(--ink); margin: 0.2in auto 0.2in; }}
+.part-blurb {{ font-style: italic; font-size: 11.5pt; color: var(--muted); max-width: 3.6in; margin: 0 auto; text-align: center; }}
+ul.inpart {{ list-style: none; padding: 0; margin: 0.45in auto 0; max-width: 3.4in; text-align: left; font-size: 10.8pt; }}
+ul.inpart li {{ padding: 0.06in 0; border-bottom: 0.4pt solid #d8d2c6; }}
+ul.inpart .pc {{ display: inline-block; width: 0.95in; font-size: 8.2pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }}
 
-ul, ol {{ margin: 0 0 0.7em; padding-left: 1.35em; }}
-ul ul, ol ol, ul ol, ol ul {{ margin: 0.25em 0 0.3em; padding-left: 1.25em; }}
-li {{ margin: 0 0 0.3em; text-align: left; }}
+/* chapters */
+section.chapter {{ break-before: page; padding-top: 0.75in; margin-bottom: 0.3in; text-align: center; }}
+.chap-label {{ font: 400 9.5pt 'EBG'; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }}
+h1.chap-title {{ font: 500 21pt/1.2 'EBG'; margin: 0.1in 0.2in 0; string-set: chapter content(); bookmark-level: 2; }}
+.inthis {{ text-align: left; margin: 0.05in 0.15in 0; padding: 0.09in 0.14in; background: var(--shade); font-size: 10pt; line-height: 1.35; }}
+.inthis-h {{ font: 600 7.6pt 'EBG'; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.04in; }}
+.inthis ul {{ margin: 0; padding-left: 1.1em; columns: 1; }}
+.inthis li {{ margin: 0.02em 0; }}
+.inthis p {{ text-align: left; font-style: italic; }}
+
+h2 {{ font: 600 13.2pt/1.25 'EBG'; margin: 1.25em 0 0.45em; break-after: avoid; bookmark-level: 3; }}
+h3 {{ font: italic 600 11.8pt/1.3 'EBG'; margin: 1em 0 0.3em; break-after: avoid; bookmark-level: none; }}
+h4 {{ font: italic 500 11.4pt/1.35 'EBG'; margin: 0.9em 0 0.3em; break-after: avoid; bookmark-level: none; color: #222; }}
+h4 code {{ font-style: normal; }}
+p.runin {{ margin-top: 0.7em; break-after: avoid; text-align: left; text-indent: 0; }}
+p.problem-statement {{ background: #ece7dc; border-left: 2.2pt solid var(--accent); padding: 0.03in 0.14in; margin: 0; text-indent: 0 !important; text-align: left; }}
+:not(.problem-statement) + p.problem-statement {{ margin-top: 0.12in; padding-top: 0.1in; }}
+p.problem-statement + :not(.problem-statement) {{ margin-top: 0.14in; }}
+p.problem-statement + pre.code {{ margin-top: 0.06in; }}
+h2 + p, h3 + p, h4 + p {{ text-indent: 0; }}
+
+ul, ol {{ margin: 0.35em 0 0.55em; padding-left: 1.4em; }}
+ul ul, ol ol, ul ol, ol ul {{ margin: 0.15em 0 0.2em; padding-left: 1.25em; }}
+li {{ margin: 0 0 0.18em; text-align: left; }}
 ul.d1 {{ list-style-type: "\\2022\\00a0\\00a0"; }}
 ul.d2 {{ list-style-type: "\\2013\\00a0\\00a0"; }}
 ul.d3 {{ list-style-type: "\\00b7\\00a0\\00a0"; }}
-li::marker {{ color: var(--accent); }}
-p.li-p {{ margin: 0.2em 0 0.4em 1.35em; }}
+p.li-p {{ margin: 0.15em 0 0.3em 1.4em; text-indent: 0; }}
 li p.li-p {{ margin-left: 0; }}
 
-pre.code {{ font-family: 'JetBrains Mono', monospace; font-size: 8.1pt; line-height: 1.5; background: var(--shade); border-left: 2.5pt solid #c9bfa9;
-           padding: 0.55em 0.8em; margin: 0.4em 0 0.9em; white-space: pre-wrap; break-inside: avoid; hyphens: none; text-align: left; }}
-pre.code.wide {{ font-size: 7.4pt; }}
-pre.code code {{ background: none; padding: 0; color: #222; font-size: 1em; }}
-li pre.code {{ margin-top: 0.3em; }}
-.k, .kn, .kd, .kc, .kr, .ow {{ color: #1f4e8c; font-weight: 600; }}
-.c, .c1, .cm, .ch {{ color: #7c776c; font-style: italic; }}
-.s, .s1, .s2, .sa, .sd {{ color: #5d7a1f; }}
-.mi, .mf, .m {{ color: #8a3b8f; }}
-.nf, .nc {{ color: #9c3d1c; }}
-.nb, .bp {{ color: #2e6b6b; }}
+pre.code {{ font-family: 'JetBrains Mono', monospace; font-size: 7.3pt; line-height: 1.5; background: var(--shade);
+           padding: 0.5em 0.7em; margin: 0.5em 0 0.7em; white-space: pre-wrap; break-inside: avoid; hyphens: none; text-align: left; }}
+pre.code.wide {{ font-size: 6.5pt; }}
+pre.code code {{ font-size: 1em; color: #1e1e1e; }}
+.k, .kn, .kd, .kc, .kr, .ow {{ font-weight: 700; color: #000; }}
+.c, .c1, .cm, .ch {{ color: #6f6a62; font-style: italic; }}
+.s, .s1, .s2, .sa, .sd {{ color: #3f5f1f; }}
+.mi, .mf, .m {{ color: #6b2f74; }}
 
-.note {{ background: var(--shade); border-left: 2.5pt solid var(--accent); padding: 0.6em 0.9em 0.2em; margin: 0.6em 0 1em; font-size: 9.7pt; break-inside: avoid; }}
+.note {{ border-top: 0.6pt solid var(--ink); border-bottom: 0.6pt solid var(--ink); padding: 0.45em 0.2em; margin: 0.7em 0 0.8em; font-size: 10.5pt; break-inside: avoid; }}
 .note p {{ text-align: left; }}
-.note-label {{ font: 700 7.5pt 'Inter'; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-right: 0.4em; }}
-figure {{ margin: 0.6em 0 1em; text-align: center; break-inside: avoid; }}
+.note p + p {{ text-indent: 0; margin-top: 0.3em; }}
+.note-label {{ font: 600 7.8pt 'EBG'; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-right: 0.35em; }}
+figure {{ margin: 0.6em 0 0.8em; text-align: center; break-inside: avoid; }}
 figure img {{ max-width: 100%; }}
-.res-title {{ font-weight: 600; display: block; }}
-.res-desc {{ display: block; color: #333; }}
-.eq {{ font: 500 8pt 'Inter'; color: var(--muted); letter-spacing: 0.04em; }}
+.res-title {{ font-weight: 600; }}
+.eq {{ font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }}
+figure + p, pre + p, ul + p, ol + p, div + p {{ text-indent: 0; }}
 
 section.backmatter {{ break-before: page; }}
-h1.bm-title {{ font: 700 22pt/1.15 'Inter'; margin: 1.1in 0 0.35in; padding-bottom: 0.2in; border-bottom: 0.75pt solid var(--rule); string-set: chapter content(); bookmark-level: 1; }}
-.signoff {{ break-before: avoid; text-align: right; font-style: italic; margin-top: 1.2em; }}
-p.lead {{ font-size: 11pt; }}
-.connect {{ margin-top: 1.4em; border-top: 1.5pt solid var(--ink); padding-top: 0.8em; break-inside: avoid; }}
-.connect-h {{ font: 700 8pt 'Inter'; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5em; }}
-.connect table {{ border-collapse: collapse; font: 400 9.5pt 'Inter'; margin-bottom: 0.8em; }}
-.connect td {{ padding: 0.22em 1.4em 0.22em 0; }}
-.connect td:first-child {{ color: var(--muted); }}
-.small {{ font-size: 9.2pt; color: #444; }}
+h1.bm-title {{ font: 500 21pt/1.2 'EBG'; text-align: center; margin: 0.75in 0 0.4in; string-set: chapter content(); bookmark-level: 1; }}
+.signoff {{ break-before: avoid; text-align: right; font-style: italic; margin-top: 1em; text-indent: 0; }}
+p.lead {{ font-size: 11.6pt; }}
+.connect {{ margin-top: 1.2em; border-top: 0.6pt solid var(--ink); padding-top: 0.7em; break-inside: avoid; }}
+.connect-h {{ font: 600 8pt 'EBG'; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4em; }}
+.connect table {{ border-collapse: collapse; font-size: 10.5pt; margin-bottom: 0.7em; }}
+.connect td {{ padding: 0.15em 1.2em 0.15em 0; }}
+.connect td:first-child {{ color: var(--muted); font-style: italic; }}
+.small {{ font-size: 10pt; color: #333; }}
 """
-
 main_html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}</title><style>{CSS}</style></head>
 <body>{body_html}{back}</body></html>"""
 open(B + "/main.html", "w").write(main_html)

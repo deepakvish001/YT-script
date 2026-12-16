@@ -21,46 +21,45 @@ def roman(n):
     return r
 
 FRONT_CSS = main_css + """
-@page front { @bottom-right { content: counter(page, lower-roman); } @bottom-left { content: none; } @top-left { content: none; } @top-right { content: none; } }
-@page front:left { @bottom-left { content: counter(page, lower-roman); font: 400 8.5pt 'Inter'; color: #555; } @bottom-right { content: none; } }
-@page plain { @bottom-right { content: none; } @bottom-left { content: none; } @top-left { content: none; } @top-right { content: none; } }
+@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 400 10pt 'EBG'; } }
+@page plain { @top-center { content: none; } @bottom-center { content: none; } }
 body { string-set: booktitle ""; }
 .plain { page: plain; }
 .front { page: front; }
-.halftitle { break-after: page; padding-top: 2.6in; text-align: center; }
-.halftitle h1 { font: 600 20pt 'Inter'; letter-spacing: -0.01em; margin: 0; bookmark-level: none; }
+.halftitle { break-after: page; padding-top: 2.4in; text-align: center; }
+.halftitle h1 { font: 500 19pt 'EBG'; letter-spacing: 0.02em; margin: 0; bookmark-level: none; }
 .blank { break-after: page; height: 1px; }
-.titlepage { break-before: right; break-after: page; padding-top: 1.7in; height: 8in; position: relative; }
-.titlepage .t { font: 800 34pt/1.05 'Inter'; letter-spacing: -0.025em; margin: 0; }
-.titlepage .rule { width: 1.1in; border-top: 2.5pt solid var(--accent); margin: 0.3in 0 0.25in; }
-.titlepage .s { font-style: italic; font-size: 15pt; color: #333; }
-.titlepage .a { position: absolute; bottom: 0.6in; left: 0; }
-.titlepage .a .n { font: 600 13pt 'Inter'; letter-spacing: 0.02em; }
-.titlepage .a .r { font: 400 9.5pt 'Inter'; color: var(--muted); margin-top: 0.06in; }
-.copyright { break-after: page; padding-top: 4.2in; font-size: 8.4pt; line-height: 1.45; color: #333; }
-.copyright p { text-align: left; margin: 0 0 0.7em; }
-.copyright .ct { font: 600 9pt 'Inter'; color: var(--ink); margin-bottom: 0.15em; }
-.dedication { break-before: right; break-after: page; padding-top: 2.8in; text-align: center; font-style: italic; font-size: 12pt; line-height: 1.6; }
-.dedication p { text-align: center; }
+.titlepage { break-before: right; break-after: page; padding-top: 1.2in; height: 6.1in; position: relative; text-align: center; }
+.titlepage .t { font: 500 30pt/1.12 'EBG'; margin: 0; }
+.titlepage .rule { width: 0.9in; border-top: 0.6pt solid var(--ink); margin: 0.28in auto 0.22in; }
+.titlepage .s { font-style: italic; font-size: 14pt; color: #333; }
+.titlepage .a { position: absolute; bottom: 0.9in; left: 0; right: 0; text-align: center; }
+.titlepage .a .n { font: 500 14pt 'EBG'; letter-spacing: 0.22em; text-transform: uppercase; }
+.titlepage .a .r { font: italic 400 10.5pt 'EBG'; color: var(--muted); margin-top: 0.06in; }
+.titlepage .pub { position: absolute; bottom: 0.25in; left: 0; right: 0; text-align: center; font: 400 8.5pt 'EBG'; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.copyright { break-after: page; padding-top: 3.1in; font-size: 8.8pt; line-height: 1.42; color: #222; }
+.copyright p { text-align: left; margin: 0 0 0.65em; text-indent: 0 !important; }
+.copyright .ct { font-weight: 600; font-size: 9.5pt; margin-bottom: 0.15em; }
+.dedication { break-before: right; break-after: page; padding-top: 2.4in; text-align: center; font-style: italic; font-size: 12.5pt; line-height: 1.6; }
+.dedication p { text-align: center; text-indent: 0 !important; margin-bottom: 0.8em; }
 .toc { break-before: right; }
-.toc h1, .fm h1 { font: 700 22pt/1.15 'Inter'; margin: 1.1in 0 0.4in; padding-bottom: 0.2in; border-bottom: 0.75pt solid var(--rule); bookmark-level: none; }
-.toc .p { font: 600 8pt 'Inter'; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin: 0.95em 0 0.3em; break-after: avoid; }
-.toc .row { margin: 0.04em 0; text-align: left; line-height: 1.38; }
-.toc .row::after { content: leader('.') attr(data-p); font: 400 9pt 'Inter'; color: #444; }
-.toc .ch { font: 600 9.8pt 'Inter'; font-style: normal; margin-top: 0.35em; break-after: avoid; }
-.toc .ch .num { display: inline-block; width: 1.9em; color: var(--accent); }
-.toc .sec { font: 400 9pt 'SS4'; color: #333; padding-left: 1.9em; }
-.toc .fmrow { font: 400 10.2pt 'SS4'; }
+.toc h1, .fm h1 { font: 500 21pt/1.2 'EBG'; text-align: center; margin: 0.75in 0 0.35in; bookmark-level: none; }
+.toc .p { font: 500 8.6pt 'EBG'; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin: 0.9em 0 0.25em; break-after: avoid; }
+.toc .row { margin: 0.02em 0; text-align: left; line-height: 1.34; text-indent: 0 !important; }
+.toc .row::after { content: leader(". ") attr(data-p); font: 400 10pt 'EBG'; color: #222; }
+.toc .ch { font: 500 11pt 'EBG'; margin-top: 0.22em; break-after: avoid; }
+.toc .ch .num { display: inline-block; width: 1.7em; color: var(--accent); }
+.toc .sec { font: italic 400 9.8pt 'EBG'; color: #333; padding-left: 1.7em; }
+.toc .fmrow { font: 400 11pt 'EBG'; }
 .fm { break-before: right; }
 .fm h1 { string-set: none; }
 .fm p { text-align: justify; }
-.fm .open { font-size: 11pt; }
-.fm .leadin { font: 600 9.6pt 'Inter'; letter-spacing: 0.06em; text-transform: uppercase; }
-.fm blockquote { margin: 1em 1.2em; font-style: italic; color: #333; border-left: 2pt solid var(--rule); padding-left: 0.9em; }
-.fm .sig { text-align: right; font-style: italic; margin-top: 1.4em; }
-.fm dl { margin: 0.4em 0 1em; }
-.fm dt { font: 600 10pt 'Inter'; margin-top: 0.7em; }
-.fm dd { margin: 0.15em 0 0 0; }
+.fm .leadin { font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10pt; }
+.fm .sig { text-align: right; font-style: italic; margin-top: 1.2em; text-indent: 0 !important; }
+.fm dl { margin: 0.5em 0 0.9em; }
+.fm dt { font-weight: 600; margin-top: 0.55em; }
+.fm dd { margin: 0.05em 0 0 1.2em; }
+.fm dl + p { text-indent: 0; }
 """
 
 def link(id_):
@@ -87,7 +86,7 @@ def toc_html(fpages):
 
 PREFACE = """
 <section class="fm front" id="preface"><h1>Preface: The Offer That Never Began</h1>
-<p class="open"><span class="leadin">On 16 April 2020,</span> I received an offer letter from ShareChat for a six-month Software Development Engineer internship in Bengaluru, starting on 1 June. I had graduated from Lovely Professional University the year before and had just finished the Scaler fellowship. For someone from Jabalpur, a letter like that from one of India&rsquo;s fastest-growing startups felt like a door finally opening.</p>
+<p class="open"><span class="leadin">On 16 April 2020,</span> I received an offer letter from ShareChat for a six-month Software Development Engineer internship in Bengaluru, starting on 1 June. I had grown up in Varanasi, travelled more than a thousand kilometres to Punjab to study Computer Science at Lovely Professional University, graduated the year before, and had just finished the Scaler fellowship. For a boy from Varanasi, a letter like that from one of India&rsquo;s fastest-growing startups felt like a door finally opening.</p>
 <p>The country had gone into a nationwide lockdown three weeks earlier. Like everyone else, I assumed it would be over in a month or two. I read the letter many times. I started planning the move to Bengaluru.</p>
 <p>Before June arrived, a second letter came. Because of &ldquo;certain unavoidable circumstances,&rdquo; it said, the company was required to retract the offer. It was a kind letter. It said they hoped to work with me in the future and wished me the very best. It was also final.</p>
 <p>That was not the only door that closed that spring. At the same time I was partway through interview processes with Google, Microsoft and Amazon for international roles. Rounds I had prepared for over many months simply stopped in the middle. Some were put on hold, some went quiet, and none of them reached the end. Nobody had done anything wrong. The world had hit pause, and hiring paused with it.</p>
@@ -96,7 +95,7 @@ PREFACE = """
 <p>Across all of it, I kept seeing the same pattern. The students who struggle are rarely the ones who know the least. They are the ones who have memorised solutions without a method for finding new ones. Put them in front of an unfamiliar question with an interviewer watching, and the memorised answers vanish.</p>
 <p>This book is my attempt to give you the method. It is built on what research tells us about how people actually learn, on a four-step approach to problem-solving that has been around since George P&oacute;lya wrote <em>How to Solve It</em> in 1945, and on seven problems worked through slowly, wrong turns included, so you can watch the method operate.</p>
 <p>Offer letters can be withdrawn and hiring can freeze overnight. The way you think stays with you. Build that, and you can walk into any interview room, in any year, and do your best work.</p>
-<p class="sig">Deepak Vishwakarma<br>Jabalpur, Madhya Pradesh</p>
+<p class="sig">Deepak Vishwakarma<br>Varanasi, Uttar Pradesh</p>
 </section>
 """
 
@@ -124,6 +123,7 @@ def front_html(fpages):
   <div class="rule"></div>
   <div class="s">{SUB}</div>
   <div class="a"><div class="n">{AUTHOR}</div><div class="r">Founder, Parikshaa AI</div></div>
+  <div class="pub">Varanasi &nbsp;·&nbsp; India</div>
 </section>
 <section class="copyright plain">
 <p class="ct">{TITLE}: {SUB}</p>
@@ -131,8 +131,8 @@ def front_html(fpages):
 <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the prior written permission of the author, except for brief quotations in reviews and articles.</p>
 <p>The information in this book is provided in good faith and without warranty. Interview formats differ between companies and change over time; the author is not responsible for outcomes arising from the use of this material. Code samples may be used freely for personal practice.</p>
 <p>Company and product names mentioned in this book, including Google, Microsoft, Amazon, ShareChat, LeetCode, HackerRank and others, are trademarks of their respective owners. They are used for identification only and do not imply any affiliation or endorsement.</p>
-<p>First edition, December 2026<br>Published by the author, Jabalpur, Madhya Pradesh, India<br>www.parikshaa.org</p>
-<p>Set in Source Serif 4, Inter and JetBrains Mono.</p>
+<p>First edition, December 2026<br>Published by the author, Varanasi, Uttar Pradesh, India<br>www.parikshaa.org</p>
+<p>Set in EB Garamond and JetBrains Mono.</p>
 </section>
 <section class="dedication plain"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></section>
 <div class="blank plain"></div>
@@ -142,47 +142,72 @@ def front_html(fpages):
 </body></html>"""
 
 # ---------------- cover
+G = S + "/fonts/ebg/files"
 COVER_CSS = """
-@font-face { font-family: 'SS4'; src: url('%s/source-serif-4-latin-400-italic.woff2'); font-style: italic; }
-@font-face { font-family: 'SS4'; src: url('%s/source-serif-4-latin-400-normal.woff2'); font-style: normal; }
-@page { size: 7in 10in; margin: 0; }
+@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
+@page { size: 6in 9in; margin: 0; }
 html, body { margin: 0; }
-.cv { width: 7in; height: 10in; background: #13202f; color: #f1ece2; position: relative; overflow: hidden; break-after: page; }
-.cv .band { position: absolute; left: 0; top: 0; width: 0.32in; height: 10in; background: #c4552f; }
-.cv .lab { position: absolute; left: 0.85in; top: 0.85in; font: 500 8.5pt 'Inter'; letter-spacing: 0.28em; text-transform: uppercase; color: #c9bfae; }
-.cv .t { position: absolute; left: 0.8in; top: 1.95in; width: 5.9in; font: 800 58pt/0.98 'Inter'; letter-spacing: -0.035em; color: #f6f1e7; }
-.cv .rule { position: absolute; left: 0.85in; top: 4.55in; width: 1.3in; border-top: 3pt solid #c4552f; }
-.cv .s { position: absolute; left: 0.85in; top: 4.8in; font: italic 17pt 'SS4'; color: #e4dccd; }
-.cv pre { position: absolute; left: 0.85in; top: 6.1in; margin: 0; font: 400 10pt/1.6 'JetBrains Mono'; color: #7f8fa3; }
-.cv pre b { color: #e39a73; font-weight: 500; }
-.cv pre i { color: #9fb07a; font-style: normal; }
-.cv .a { position: absolute; left: 0.85in; bottom: 0.85in; font: 600 14pt 'Inter'; letter-spacing: 0.18em; text-transform: uppercase; color: #f6f1e7; }
-.cv .ar { position: absolute; left: 0.85in; bottom: 0.6in; font: 400 9pt 'Inter'; color: #a9b3bf; letter-spacing: 0.04em; }
-.bk .q { position: absolute; left: 0.85in; right: 0.7in; top: 0.9in; font: 700 18.5pt/1.22 'Inter'; letter-spacing: -0.015em; color: #f6f1e7; }
-.bk .body { position: absolute; left: 0.85in; right: 0.85in; top: 2.05in; font: 10.5pt/1.55 'SS4'; color: #e4dccd; }
-.bk .body p { margin: 0 0 0.75em; }
-.bk ul { margin: 0.2em 0 0.9em; padding-left: 1.1em; }
-.bk li { margin: 0 0 0.3em; }
-.bk li::marker { color: #e39a73; }
-.bk .au { position: absolute; left: 0.85in; right: 0.85in; bottom: 0.85in; border-top: 1pt solid #3a4a5c; padding-top: 0.2in; font: 9pt/1.5 'Inter'; color: #b8c0ca; }
-.bk .au b { color: #f6f1e7; font-weight: 600; }
-""" % (S + "/fonts/package/files", S + "/fonts/package/files")
+.cv { width: 6in; height: 9in; background: #1c1a4a; color: #fbf4e6; position: relative; overflow: hidden; break-after: page; font-family: 'EBG'; }
+.stripe { position: absolute; left: -0.125in; right: -0.125in; top: -0.125in; height: 0.3in; }
+.stripe span { float: left; height: 100%%; width: 25%%; }
+.c1 { background: #f2a33a; } .c2 { background: #d63a7a; } .c3 { background: #18a39b; } .c4 { background: #3f8fdc; }
+.lab { position: absolute; left: 0.6in; top: 0.58in; font: 600 8pt 'EBG'; letter-spacing: 0.3em; text-transform: uppercase; color: #ffc845; }
+.tiles { position: absolute; left: 0.6in; top: 1.15in; }
+.tile { position: absolute; top: 0; width: 0.68in; height: 0.68in; border-radius: 4pt; font: 700 17pt/0.68in 'JetBrains Mono'; text-align: center; color: #fff; }
+.idx { position: absolute; top: -0.22in; width: 0.68in; text-align: center; font: 400 7pt 'JetBrains Mono'; color: #a9a6d6; }
+.hl { box-shadow: 0 0 0 2.5pt #ffc845; }
+.arc { position: absolute; top: 0.62in; left: 0.34in; width: 0.78in; height: 0.36in; border: 2pt solid #ffc845; border-top: none; border-radius: 0 0 0.4in 0.4in; }
+.tgt { position: absolute; top: 1.02in; left: 0.2in; white-space: nowrap; font: 400 9pt 'JetBrains Mono'; color: #ffc845; }
+.t { position: absolute; left: 0.58in; right: 0.4in; top: 3.05in; font: 600 46pt/1.0 'EBG'; color: #fbf4e6; }
+.t .d { color: #ffc845; }
+.rule { position: absolute; left: 0.62in; top: 5.15in; width: 1.1in; height: 3pt; background: #d63a7a; }
+.s { position: absolute; left: 0.62in; right: 0.5in; top: 5.35in; font: italic 400 16pt/1.25 'EBG'; color: #9fd3ff; }
+.steps { position: absolute; left: 0.62in; top: 6.45in; font: 600 9pt 'EBG'; letter-spacing: 0.26em; text-transform: uppercase; color: #6fd1c8; }
+.steps i { font-style: normal; color: #d63a7a; padding: 0 0.3em; }
+.band { position: absolute; left: 0; right: -0.125in; bottom: -0.125in; height: 1.6in; background: #f2a33a; }
+.a { position: absolute; left: 0.62in; bottom: 0.72in; font: 600 17pt 'EBG'; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1a4a; }
+.ar { position: absolute; left: 0.62in; bottom: 0.45in; font: italic 400 10.5pt 'EBG'; color: #2d2a63; }
+.bk .band { left: -0.125in; right: 0; height: 0.75in; }
+.bk .q { position: absolute; left: 0.6in; right: 0.55in; top: 0.75in; font: 600 19pt/1.2 'EBG'; color: #ffc845; }
+.bk .body { position: absolute; left: 0.6in; right: 0.6in; top: 1.85in; font: 400 11pt/1.42 'EBG'; color: #f3ecdf; text-align: justify; }
+.bk .body p { margin: 0 0 0.6em; }
+.bk ul { margin: 0.1em 0 0.7em; padding-left: 1em; text-align: left; }
+.bk li { margin: 0 0 0.2em; }
+.bk li::marker { color: #ffc845; }
+.bk .au { position: absolute; left: 0.6in; right: 0.6in; bottom: 1.0in; border-top: 0.75pt solid #4a4789; padding-top: 0.14in; font: 400 9.6pt/1.42 'EBG'; color: #cfcbea; text-align: left; }
+.bk .au b { color: #fbf4e6; font-weight: 600; }
+.bk .links { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.28in; font: 600 8.5pt 'EBG'; letter-spacing: 0.18em; text-transform: uppercase; color: #1c1a4a; }
+.wrap { position: relative; background: #1c1a4a; overflow: hidden; }
+.wrap .cv { position: absolute; top: 0.125in; overflow: visible; background: none; }
+.spine { position: absolute; top: 0; height: 9.25in; background: #1c1a4a; }
+.spine .st { position: absolute; left: 50%%; top: 50%%; width: 8in; margin-left: -4in; margin-top: -0.1in; transform: rotate(90deg);
+             text-align: center; font: 600 10pt/0.2in 'EBG'; letter-spacing: 0.14em; text-transform: uppercase; color: #fbf4e6; white-space: nowrap; }
+.spine .st b { color: #ffc845; font-weight: 600; }
+.spine .sb { position: absolute; left: 0; right: 0; bottom: 0; height: 1.725in; background: #f2a33a; }
+""" % {"G": G}
 
-COVER = """<div class="cv"><div class="band"></div>
+TILES = [(2, "#18a39b", True), (7, "#d63a7a", True), (11, "#3f8fdc", False), (15, "#ef6b4a", False), (4, "#7a5cc7", False), (9, "#2f9e5b", False)]
+tiles_html = "".join(
+    f'<div class="idx" style="left:{i*0.78}in">{i}</div><div class="tile{" hl" if h else ""}" style="left:{i*0.78}in;background:{c}">{n}</div>'
+    for i, (n, c, h) in enumerate(TILES))
+STRIPE = '<div class="stripe"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>'
+
+COVER = f"""<div class="cv">{STRIPE}
 <div class="lab">A science-of-learning approach to tech interviews</div>
-<div class="t">Decode<br>Your Coding<br>Interview</div>
+<div class="tiles">{tiles_html}<div class="arc"></div><div class="tgt">target = 9 &rarr; [0, 1]</div></div>
+<div class="t"><span class="d">Decode</span><br>Your Coding<br>Interview</div>
 <div class="rule"></div>
-<div class="s">Master the Skills, Land Your Dream Job</div>
-<pre><b>def</b> solve(problem):
-    understand(problem)      <i># step 1</i>
-    plan = devise(problem)   <i># step 2</i>
-    result = carry_out(plan) <i># step 3</i>
-    <b>return</b> look_back(result) <i># step 4</i></pre>
+<div class="s">Master the Skills,<br>Land Your Dream Job</div>
+<div class="steps">Understand<i>·</i>Plan<i>·</i>Execute<i>·</i>Reflect</div>
+<div class="band"></div>
 <div class="a">Deepak Vishwakarma</div>
 <div class="ar">Founder, Parikshaa AI &nbsp;·&nbsp; Mentor to 10,000+ students</div>
 </div>"""
 
-BACK = """<div class="cv bk"><div class="band"></div>
+BACK = f"""<div class="cv bk">{STRIPE}
 <div class="q">Most interview books hand you answers.<br>This one teaches you how to find them.</div>
 <div class="body">
 <p>You have solved hundreds of problems, yet a new question in a real interview still makes your mind go blank. The problem is not how much you know. It is that you have no method for the questions you haven&rsquo;t seen before.</p>
@@ -191,13 +216,24 @@ BACK = """<div class="cv bk"><div class="band"></div>
 <li>question a problem statement until the hidden constraints appear</li>
 <li>move from a brute-force idea to an optimal solution, one observation at a time</li>
 <li>work through seven complete problems, wrong turns included</li>
-<li>handle system design and behavioural rounds with a clear structure</li>
+<li>handle system design rounds with a clear structure</li>
 <li>practise with spaced repetition so you remember what you learn</li>
 </ul>
 <p>Whether you are preparing for your first campus placement or your next big move, this book will change the way you practise.</p>
 </div>
-<div class="au"><b>Deepak Vishwakarma</b> is the founder of Parikshaa AI and leads technical training at Baderia Global Institute, Jabalpur. He has written for GeeksforGeeks, set problems for HackerEarth, led content at Unstop and Scaler, and mentored more than 10,000 students. In 2020 his ShareChat internship offer was withdrawn during the pandemic. This book is what he learned after that.</div>
+<div class="au"><b>Deepak Vishwakarma</b> grew up in Varanasi and studied Computer Science at Lovely Professional University in Punjab. He is the founder of Parikshaa AI, has written for GeeksforGeeks, set problems for HackerEarth, led content at Unstop and Scaler, and mentored more than 10,000 students. In 2020 his ShareChat internship offer was withdrawn during the pandemic. This book is what he learned after that.</div>
+<div class="band"></div>
+<div class="links">parikshaa.org &nbsp;·&nbsp; topmate.io/deepakvish001</div>
 </div>"""
+
+def wrap_html(spine):
+    W = 0.125 + 6 + spine + 6 + 0.125
+    back = BACK.replace('<div class="cv bk">', '<div class="cv bk" style="left:0.125in">', 1)
+    front = COVER.replace('<div class="cv">', f'<div class="cv fp" style="left:{0.125 + 6 + spine}in">', 1)
+    spine_txt = '<div class="st"><b>Decode Your Coding Interview</b> &nbsp;·&nbsp; Deepak Vishwakarma</div>' if spine >= 0.3 else ""
+    return (f"<html><head><style>{COVER_CSS} @page {{ size: {W}in 9.25in; margin: 0; }} .fp .band {{ left: -{spine}in; }} .fp .stripe {{ left: -{spine}in; }} .spine {{ z-index: 0; }} .fp {{ z-index: 1; }} .spine .st {{ z-index: 2; }}</style></head><body>"
+            f'<div class="wrap" style="width:{W}in;height:9.25in">{back}'
+            f'<div class="spine" style="left:{6.125}in;width:{spine}in">{spine_txt}</div>{front}</div></body></html>')
 
 def render(html_str):
     return weasyprint.HTML(string=html_str, base_url=B).render()
@@ -228,12 +264,12 @@ def assemble(with_cover):
     off_front = len(out)
     out.insert_pdf(fitz.open(B + "/front.pdf"))
     if pad:
-        out.new_page(width=504, height=720)
+        out.new_page(width=432, height=648)
     off_main = len(out)
     out.insert_pdf(fitz.open(B + "/main.pdf"))
     if with_cover:
         if len(out) % 2 == 1:
-            out.new_page(width=504, height=720)
+            out.new_page(width=432, height=648)
         out.insert_pdf(fitz.open(B + "/back.pdf"))
     target = {k: off_main + v for k, v in anchors.items()}
     target.update({k: off_front + v for k, v in fa.items()})
@@ -289,3 +325,10 @@ c = fitz.open(B + "/cover.pdf")
 c[0].get_pixmap(dpi=300).save(OUTDIR + "/Cover_Front.png")
 fitz.open(B + "/back.pdf")[0].get_pixmap(dpi=300).save(OUTDIR + "/Cover_Back.png")
 print("ebook pages", len(ebook), "interior pages", len(interior))
+
+# full wrap cover for print (KDP white paper: 0.002252 in per page)
+spine = round(len(interior) * 0.002252, 3)
+wrap = render(wrap_html(spine))
+wrap.write_pdf(OUTDIR + "/Decode_Your_Coding_Interview_Print_Cover_Wrap.pdf")
+fitz.open(OUTDIR + "/Decode_Your_Coding_Interview_Print_Cover_Wrap.pdf")[0].get_pixmap(dpi=110).save(B + "/wrap_preview.png")
+print("spine", spine)
