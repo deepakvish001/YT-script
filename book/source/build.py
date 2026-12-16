@@ -365,52 +365,52 @@ back = f"""
 # ------------------------------------------------------------------ CSS
 FONTS = S + "/fonts/package/files"
 CSS = f"""
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-500-normal.woff2'); font-weight: 500; font-style: normal; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-500-italic.woff2'); font-weight: 500; font-style: italic; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-600-italic.woff2'); font-weight: 600; font-style: italic; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }}
-@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/lit/package/files/literata-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-500-normal.woff2'); font-weight: 500; font-style: normal; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-500-italic.woff2'); font-weight: 500; font-style: italic; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-600-italic.woff2'); font-weight: 600; font-style: italic; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }}
+@font-face {{ font-family: 'LIT'; src: url('{S}/fonts/ns/package/files/noto-sans-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }}
 
 @page {{
   size: 6in 9in;
   margin: 0.78in 0.6in 0.8in 0.8in;
   @top-center {{ content: string(chapter, first-except); font: italic 500 9pt 'LIT'; color: #000; }}
-  @bottom-center {{ content: counter(page); font: 500 10pt 'LIT'; color: #000; }}
+  @bottom-center {{ content: none; }}
 }}
 @page :left {{
   margin: 0.78in 0.8in 0.8in 0.6in;
-  @top-center {{ content: string(booktitle, first-except); font: italic 500 9pt 'LIT'; color: #000; }}
+  @top-center {{ content: string(chapter, first-except); font: italic 500 9pt 'LIT'; color: #000; }}
 }}
 @page :blank {{ @top-center {{ content: none }} @bottom-center {{ content: none }} }}
 
-html {{ font-family: 'LIT', serif; font-weight: 500; font-size: 11pt; line-height: 1.5; color: #000;
+html {{ font-family: 'LIT', serif; font-weight: 500; font-size: 10.5pt; line-height: 1.55; color: #000;
        hyphens: auto; hyphenate-character: "-"; hyphenate-limit-chars: 6 3 3; font-variant-ligatures: common-ligatures; }}
 body {{ string-set: booktitle "{TITLE}"; }}
-p {{ margin: 0 0 0.8em; text-align: justify; text-indent: 0; orphans: 2; widows: 2; }}
+p {{ margin: 0 0 0.8em; text-align: justify; text-indent: 0; orphans: 2; widows: 2; string-set: booktitle "{TITLE}"; }}
 strong {{ font-weight: 700; }}
 em {{ font-style: italic; }}
 code {{ font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.84em; hyphens: none; font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; background: #eeeeee; padding: 0 0.2em; border-radius: 2pt; }}
 a {{ color: inherit; text-decoration: none; }}
 
 /* every Part and Chapter starts on a new page */
-section.part {{ break-before: page; padding-top: 0.45in; text-align: left; string-set: chapter ""; }}
-.part-label {{ font: 700 9pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }}
-h1.part-title {{ font: 700 15pt/1.25 'LIT'; margin: 0.05in 0 0; bookmark-level: 1; }}
+section.part {{ break-before: page; padding-top: 0.45in; text-align: left; string-set: chapter "", booktitle ""; }}
+.part-label {{ font: italic 700 9pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }}
+h1.part-title {{ font: italic 700 15pt/1.25 'LIT'; margin: 0.05in 0 0; bookmark-level: 1; }}
 section.chapter {{ break-before: page; padding-top: 0.45in; margin-bottom: 0.3in; break-after: avoid; }}
 section.part + section.chapter {{ break-before: avoid; padding-top: 0.35in; }}
-.chap-label {{ font: 700 9pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }}
-h1.chap-title {{ font: 700 21pt/1.2 'LIT'; margin: 0.08in 0 0; string-set: chapter content(); bookmark-level: 2; }}
+.chap-label {{ font: italic 700 9pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }}
+h1.chap-title {{ font: italic 700 20pt/1.2 'LIT'; margin: 0.08in 0 0; string-set: chapter content(), booktitle ""; bookmark-level: 2; }}
 p.inthis {{ font-style: italic; font-size: 10pt; text-align: left; margin: -0.15in 0 0.25in; }}
 .inthis-h {{ font-style: normal; font-weight: 700; margin-right: 0.4em; }}
 
-h2 {{ font: 700 13.5pt/1.3 'LIT'; margin: 1.3em 0 0.5em; break-after: avoid; bookmark-level: 3; }}
-h3 {{ font: 700 11.8pt/1.35 'LIT'; margin: 1.1em 0 0.4em; break-after: avoid; bookmark-level: none; }}
-h4 {{ font: italic 700 11pt/1.4 'LIT'; margin: 1em 0 0.4em; break-after: avoid; bookmark-level: none; }}
+h2 {{ font: italic 700 13pt/1.3 'LIT'; margin: 1.3em 0 0.5em; break-after: avoid; bookmark-level: 3; }}
+h3 {{ font: italic 700 11.5pt/1.35 'LIT'; margin: 1.1em 0 0.4em; break-after: avoid; bookmark-level: none; }}
+h4 {{ font: italic 700 10.8pt/1.4 'LIT'; margin: 1em 0 0.4em; break-after: avoid; bookmark-level: none; }}
 h4 code {{ font-style: normal; }}
-p.runin {{ margin: 1em 0 0.4em; break-after: avoid; text-align: left; }}
+p.runin {{ font-style: italic; margin: 1em 0 0.4em; break-after: avoid; text-align: left; }}
 p.problem-statement {{ background: #eeeeee; padding: 0.06in 0.14in; margin: 0; text-align: justify; }}
 :not(.problem-statement) + p.problem-statement {{ padding-top: 0.12in; }}
 p.problem-statement + :not(.problem-statement) {{ margin-top: 0.2in; }}
@@ -443,11 +443,11 @@ figure img + img {{ margin-left: 1.5%; }}
 .eq {{ font-weight: 700; }}
 
 section.backmatter {{ break-before: page; padding-top: 0.45in; }}
-h1.bm-title {{ font: 700 21pt/1.2 'LIT'; margin: 0 0 0.3in; string-set: chapter content(); bookmark-level: 1; }}
+h1.bm-title {{ font: italic 700 20pt/1.2 'LIT'; margin: 0 0 0.3in; string-set: chapter content(), booktitle ""; bookmark-level: 1; }}
 .signoff {{ text-align: right; font-style: italic; margin-top: 1em; }}
 p.lead {{ font-size: 11pt; }}
 .connect {{ margin-top: 1.2em; break-inside: avoid; }}
-.connect-h {{ font-weight: 700; font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4em; }}
+.connect-h {{ font-style: italic; font-weight: 700; font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4em; }}
 .connect table {{ border-collapse: collapse; font-size: 10.5pt; margin-bottom: 0.6em; }}
 .connect td {{ padding: 0.12em 1.2em 0.12em 0; border: none; }}
 .connect td:first-child {{ font-style: italic; }}

@@ -21,29 +21,30 @@ def roman(n):
     return r
 
 FRONT_CSS = main_css + """
-@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 500 10pt 'LIT'; color: #000; } }
+@page front { @top-center { content: none; } @bottom-center { content: none; } }
 @page plain { @top-center { content: none; } @bottom-center { content: none; } }
 body { string-set: booktitle ""; }
 .plain { page: plain; }
 .front { page: front; }
 .titlepage { break-after: page; padding-top: 1.1in; height: 6.2in; position: relative; text-align: center; }
-.titlepage .t { font: 700 28pt/1.2 'LIT'; margin: 0; }
+.titlepage .t { font: italic 700 28pt/1.2 'LIT'; margin: 0; }
 .titlepage .s { font-style: italic; font-size: 13.5pt; margin-top: 0.35in; }
 .titlepage .a { position: absolute; bottom: 0.7in; left: 0; right: 0; text-align: center; }
-.titlepage .a .n { font: 700 13pt 'LIT'; letter-spacing: 0.18em; text-transform: uppercase; }
+.titlepage .a .n { font: italic 700 13pt 'LIT'; letter-spacing: 0.18em; text-transform: uppercase; }
 .titlepage .a .r { font: italic 500 10.5pt 'LIT'; margin-top: 0.06in; }
 .titlepage .pub { position: absolute; bottom: 0.1in; left: 0; right: 0; text-align: center; font: 600 8.5pt 'LIT'; letter-spacing: 0.22em; text-transform: uppercase; }
 .dedication { break-after: page; padding-top: 2.2in; text-align: center; font-style: italic; font-size: 12pt; line-height: 1.6; }
 .dedication p { text-align: center; }
+.dedication .ded-big { font-style: italic; font-weight: 700; font-size: 14pt; margin: 0.25in 0; }
 .copyright { break-after: page; padding-top: 0.2in; font-size: 9pt; line-height: 1.5; }
 .copyright p { text-align: left; margin: 0 0 0.8em; }
 .copyright .ct { font-weight: 700; font-size: 10pt; }
 .toc { break-before: page; }
-.toc h1, .fm h1 { font: 700 21pt/1.2 'LIT'; margin: 0 0 0.3in; padding-top: 0.45in; bookmark-level: none; }
-.toc .p { font: 700 8.5pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; margin: 0.9em 0 0.2em; break-after: avoid; }
+.toc h1, .fm h1 { font: italic 700 20pt/1.2 'LIT'; margin: 0 0 0.3in; padding-top: 0.45in; bookmark-level: none; }
+.toc .p { font: italic 700 8.5pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; margin: 0.9em 0 0.2em; break-after: avoid; }
 .toc .row { margin: 0; text-align: left; line-height: 1.45; }
 .toc .row::after { content: leader(". ") attr(data-p); font: 500 10pt 'LIT'; }
-.toc .ch { font: 700 10.4pt 'LIT'; margin-top: 0.2em; }
+.toc .ch { font: italic 700 10.2pt 'LIT'; margin-top: 0.2em; }
 .toc .ch .num { display: inline-block; width: 1.8em; }
 .toc .sec { font: 500 9.8pt 'LIT'; padding-left: 1.8em; }
 .toc .fmrow { font: 500 10.4pt 'LIT'; }
@@ -53,29 +54,29 @@ body { string-set: booktitle ""; }
 .fm .leadin { font-weight: 700; }
 .fm .sig { text-align: right; font-style: italic; margin-top: 1em; }
 .fm dl { margin: 0 0 0.8em; }
-.fm dt { font-weight: 700; margin-top: 0.6em; }
+.fm dt { font-style: italic; font-weight: 700; margin-top: 0.6em; }
 .fm dd { margin: 0.1em 0 0 0; text-align: justify; }
 """
 
 def link(id_):
     return f"https://goto.local/{id_}"
 
-def toc_html(fpages):
+def toc_html(fpages, moff):
     r = ['<section class="toc front" id="contents"><h1>Contents</h1>']
     for key, lbl in (("preface", "Preface: The Offer That Never Began"), ("howto", "How to Use This Book")):
         r.append(f'<div class="row fmrow" data-p="{fpages.get(key, "x")}"><a href="{link(key)}">{lbl}</a></div>')
     for p in parts:
         r.append(f'<div class="p"><a href="{link(p["id"])}">Part {p["num"]} &nbsp;·&nbsp; {html.escape(p["title"])}</a></div>')
         for c in p["chapters"]:
-            r.append(f'<div class="row ch" data-p="{anchors[c["id"]] + 1}"><a href="{link(c["id"])}"><span class="num">{c["num"]}</span>{html.escape(c["title"])}</a></div>')
+            r.append(f'<div class="row ch" data-p="{anchors[c["id"]] + 1 + moff}"><a href="{link(c["id"])}"><span class="num">{c["num"]}</span>{html.escape(c["title"])}</a></div>')
             if p["num"] != "III":
                 for s_ in c["sections"]:
                     t = s_["title"].replace("“", '"').replace("”", '"')
                     t = html.escape(re.sub(r":$", "", html.unescape(t)))
-                    r.append(f'<div class="row sec" data-p="{anchors[s_["id"]] + 1}"><a href="{link(s_["id"])}">{t}</a></div>')
+                    r.append(f'<div class="row sec" data-p="{anchors[s_["id"]] + 1 + moff}"><a href="{link(s_["id"])}">{t}</a></div>')
     r.append('<div class="p">Back Matter</div>')
     for key, lbl in (("closing", "Closing Words"), ("ack", "Acknowledgements"), ("author", "About the Author")):
-        r.append(f'<div class="row fmrow" data-p="{anchors[key] + 1}"><a href="{link(key)}">{lbl}</a></div>')
+        r.append(f'<div class="row fmrow" data-p="{anchors[key] + 1 + moff}"><a href="{link(key)}">{lbl}</a></div>')
     r.append("</section>")
     return "\n".join(r)
 
@@ -109,7 +110,7 @@ HOWTO = """
 </section>
 """
 
-def front_html(fpages):
+def front_html(fpages, moff=0):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{FRONT_CSS}</style></head><body>
 <section class="titlepage plain">
   <div class="t">Decode Your<br>Coding Interview</div>
@@ -119,38 +120,38 @@ def front_html(fpages):
 </section>
 <section class="copyright plain">
 <p class="ct">{TITLE}: {SUB}</p>
-<p>Copyright &copy; 2026 Deepak Vishwakarma. All rights reserved.</p>
+<p>Copyright &copy; 2024 Deepak Vishwakarma. All rights reserved.</p>
 <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the prior written permission of the author, except for brief quotations in reviews and articles.</p>
 <p>The information in this book is provided in good faith and without warranty. Interview formats differ between companies and change over time; the author is not responsible for outcomes arising from the use of this material. Code samples may be used freely for personal practice.</p>
 <p>Company and product names mentioned in this book, including Google, Microsoft, Amazon, ShareChat, LeetCode, HackerRank and others, are trademarks of their respective owners. They are used for identification only and do not imply any affiliation or endorsement.</p>
-<p>First edition, December 2026<br>Published by the author, Varanasi, Uttar Pradesh, India<br>www.parikshaa.org</p>
-<p>Set in Literata and JetBrains Mono.</p>
+<p>First edition: 26 May 2024<br>Revised edition: December 2026<br>Published by the author, Varanasi, Uttar Pradesh, India<br>www.parikshaa.org</p>
 </section>
-<section class="dedication plain"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></section>
-{toc_html(fpages)}
+<section class="dedication plain"><p>To every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p class="ded-big">An offer can be withdrawn.<br>What you have learned cannot.</p><p>Keep learning. Your turn will come.</p></section>
+{toc_html(fpages, moff)}
 {PREFACE}
 {HOWTO}
 </body></html>"""
 
 # ---------------- cover
-L = S + "/fonts/lit/package/files"
+L = S + "/fonts/ns/package/files"
 INK, GOLD, PAPER, SOFT = "#141414", "#c8a45a", "#f5f1e8", "#bdb7ab"
 COVER_CSS = """
-@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
-@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
-@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }
-@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/noto-sans-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/noto-sans-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/noto-sans-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/noto-sans-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/noto-sans-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }
 @page { size: 6in 9in; margin: 0; }
 html, body { margin: 0; }
 .cv { width: 6in; height: 9in; background: %(INK)s; color: %(PAPER)s; position: relative; overflow: hidden; break-after: page; font-family: 'LIT'; }
 .frame { position: absolute; left: 0.32in; right: 0.32in; top: 0.32in; bottom: 0.32in; border: 0.6pt solid %(GOLD)s; }
 .lab { position: absolute; left: 0.75in; right: 0.6in; top: 0.85in; font: 600 6.9pt 'LIT'; letter-spacing: 0.2em; white-space: nowrap; text-transform: uppercase; color: %(GOLD)s; }
-.t { position: absolute; left: 0.72in; right: 0.5in; top: 2.25in; font: 700 44pt/1.08 'LIT'; color: %(PAPER)s; letter-spacing: -0.01em; }
+.t { position: absolute; left: 0.72in; right: 0.5in; top: 2.25in; font: italic 700 40pt/1.12 'LIT'; color: %(PAPER)s; letter-spacing: -0.01em; }
 .rule { position: absolute; left: 0.75in; top: 5.0in; width: 0.9in; height: 1.6pt; background: %(GOLD)s; }
 .s { position: absolute; left: 0.75in; right: 0.75in; top: 5.0in; font: italic 400 15pt/1.35 'LIT'; color: %(SOFT)s; }
-.a { position: absolute; left: 0.75in; bottom: 1.12in; font: 600 13.5pt 'LIT'; letter-spacing: 0.24em; text-transform: uppercase; color: %(PAPER)s; }
+.a { position: absolute; left: 0.75in; bottom: 1.12in; font: italic 700 13.5pt 'LIT'; letter-spacing: 0.24em; text-transform: uppercase; color: %(PAPER)s; }
 .ar { position: absolute; left: 0.75in; bottom: 0.82in; font: italic 400 9.6pt 'LIT'; color: %(GOLD)s; }
-.bk .q { position: absolute; left: 0.75in; right: 0.75in; top: 0.85in; font: 700 15.5pt/1.3 'LIT'; color: %(PAPER)s; }
+.bk .q { position: absolute; left: 0.75in; right: 0.75in; top: 0.85in; font: italic 700 14.5pt/1.35 'LIT'; color: %(PAPER)s; }
 .bk .qr { position: absolute; left: 0.75in; top: 1.78in; width: 0.9in; height: 1.6pt; background: %(GOLD)s; }
 .bk .body { position: absolute; left: 0.75in; right: 0.75in; top: 2.05in; font: 400 10.2pt/1.5 'LIT'; color: #e6e1d6; text-align: left; }
 .bk .body p { margin: 0 0 0.6em; }
@@ -209,28 +210,36 @@ def render(html_str):
 cover_doc = render(f"<html><head><style>{COVER_CSS}</style></head><body>{COVER}</body></html>")
 back_doc = render(f"<html><head><style>{COVER_CSS}</style></head><body>{BACK}</body></html>")
 
-# two passes so roman numerals for preface / how-to are correct
-fp = {"preface": "ix", "howto": "xv"}
-for _ in range(2):
-    fdoc = render(front_html(fp))
-    fa = {}
-    for i, p in enumerate(fdoc.pages):
-        for a in p.anchors:
-            fa.setdefault(a, i)
-    fp = {"preface": roman(fa["preface"] + 1), "howto": roman(fa["howto"] + 1)}
+# front matter: render once to measure, then once per edition with final page numbers
+fdoc = render(front_html({"preface": "000", "howto": "000"}, 0))
+fa = {}
+for i, p in enumerate(fdoc.pages):
+    for a in p.anchors:
+        fa.setdefault(a, i)
 front_pages = len(fdoc.pages)
-pad = front_pages % 2  # keep main page 1 on a right-hand page
-fdoc.write_pdf(B + "/front.pdf")
+pad = front_pages % 2  # print: keep chapter 1 on a right-hand page
+EDITIONS = {"ebook": (1, 0), "print": (0, pad)}   # (pages before front matter, blank pad)
+for ed, (coff, pd) in EDITIONS.items():
+    moff = coff + front_pages + pd
+    fpn = {"preface": coff + fa["preface"] + 1, "howto": coff + fa["howto"] + 1}
+    d = render(front_html(fpn, moff))
+    assert len(d.pages) == front_pages, "front matter length changed"
+    d.write_pdf(B + f"/front_{ed}.pdf")
 cover_doc.write_pdf(B + "/cover.pdf")
 back_doc.write_pdf(B + "/back.pdf")
 print("front pages", front_pages, "pad", pad)
+
+from fontTools.ttLib import TTFont
+_ft = TTFont(S + "/fonts/ns/package/files/noto-sans-latin-500-normal.woff2"); _ft.flavor = None
+FOLIO_TTF = B + "/folio.ttf"; _ft.save(FOLIO_TTF)
+FOLIO_FONT = fitz.Font(fontfile=FOLIO_TTF)
 
 def assemble(with_cover):
     out = fitz.open()
     if with_cover:
         out.insert_pdf(fitz.open(B + "/cover.pdf"))
     off_front = len(out)
-    out.insert_pdf(fitz.open(B + "/front.pdf"))
+    out.insert_pdf(fitz.open(B + ("/front_ebook.pdf" if with_cover else "/front_print.pdf")))
     if pad and not with_cover:
         out.new_page(width=432, height=648)
     off_main = len(out)
@@ -274,13 +283,21 @@ def assemble(with_cover):
     out.set_metadata({"title": f"{TITLE}: {SUB}", "author": AUTHOR, "subject": "Coding interview preparation: problem-solving method, worked problems, system design and practice plans",
                       "keywords": "coding interview, DSA, algorithms, data structures, system design, placements, problem solving",
                       "creator": AUTHOR, "producer": AUTHOR})
-    labels = []
-    if with_cover:
-        labels.append({"startpage": 0, "prefix": "Cover", "style": ""})
-    labels.append({"startpage": off_front, "style": "r", "firstpagenum": 1})
-    labels.append({"startpage": off_main, "style": "D", "firstpagenum": 1})
-    if with_cover:
-        labels.append({"startpage": len(out) - 1, "prefix": "Back Cover", "style": ""})
+    # page numbers = the PDF viewer's page numbers; none on cover, title, copyright, dedication, blank or back cover pages
+    first_numbered = off_front + fa["contents"]
+    last = len(out) - (1 if with_cover else 0)
+    for pno in range(first_numbered, last):
+        page = out[pno]
+        if not page.get_text().strip():
+            continue
+        rel = pno - (off_main if pno >= off_main else off_front)
+        right = rel % 2 == 0
+        W, H = page.rect.width, page.rect.height
+        cx = (0.8 + (6 - 1.4) / 2) * 72 if right else (0.6 + (6 - 1.4) / 2) * 72
+        txt = str(pno + 1)
+        w = FOLIO_FONT.text_length(txt, fontsize=10)
+        page.insert_text((cx - w / 2, H - 0.42 * 72), txt, fontsize=10, fontname="folio", fontfile=FOLIO_TTF, color=(0, 0, 0))
+    labels = [{"startpage": 0, "style": "D", "firstpagenum": 1}]
     out.set_page_labels(labels)
     return out
 
