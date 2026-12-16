@@ -1,7 +1,7 @@
 """Build the launch-ready book PDF from blocks.json."""
 import json, re, html, os, io
 from pygments import highlight
-from pygments.lexers import PythonLexer, JavascriptLexer, JavaLexer, TextLexer
+from pygments.lexers import PythonLexer, JavascriptLexer, JavaLexer, TextLexer, CppLexer
 from pygments.formatters import HtmlFormatter
 import weasyprint
 import pymupdf as fitz
@@ -12,6 +12,13 @@ blocks = json.load(open(B + "/blocks.json"))
 import sys
 sys.path.insert(0, S)
 from overrides import OV, HEAD_RENAME_EXTRA, CHAPTER_RENAME
+import newcontent as NC
+_FIX = S + "/work/code/fixes.json"
+if os.path.exists(_FIX):
+    for _k, _v in json.load(open(_FIX)).items():
+        assert blocks[int(_k)]["k"] == "code", f"fix target {_k} is not a code block"
+        blocks[int(_k)]["lines"] = _v.rstrip("\n").split("\n")
+    print("applied code fixes:", sorted(int(k) for k in json.load(open(_FIX))))
 for _i, _v in OV.items():
     if _v is None:
         blocks[_i]["k"] = "skip"
@@ -39,11 +46,11 @@ EDITS = [
      "Then, let the algorithm evolve from there. I have watched this one habit rescue more mock interviews than any trick I know. "
      "A student sits in front of a question that looks simple, freezes, and has no insight at all. The ones who recover are the ones who simply start: "
      "they take the most basic premise, walk through an example step by step, and let the process hand them the ideas. Most of them finish the algorithm on time."),
-    (r"the \"How To Solve Problems\" steps", "the four steps from Chapter 4"),
-    (r"mentioned in the \"How To Solve Problems\" section", "described in Chapters 4 and 5"),
-    (r"\"How To Solve Problems\.\"", "Chapters 4 and 5."),
-    (r"as outlined in The Algorithm Practice Process,", "as outlined in Chapter 6,"),
-    (r"following the steps in the Algorithm Practice Process section", "following the steps in Chapter 6"),
+    (r"the \"How To Solve Problems\" steps", "the four steps from @@CH[Problem-Solving Basics]@@"),
+    (r"mentioned in the \"How To Solve Problems\" section", "described in Chapters @@N[Problem-Solving Basics]@@ and @@N[The Four Steps in Practice]@@"),
+    (r"\"How To Solve Problems\.\"", "Chapters @@N[Problem-Solving Basics]@@ and @@N[The Four Steps in Practice]@@."),
+    (r"as outlined in The Algorithm Practice Process,", "as outlined in @@CH[Practicing Algorithms]@@,"),
+    (r"following the steps in the Algorithm Practice Process section", "following the steps in @@CH[Practicing Algorithms]@@"),
     (r"Follow the advice given in The System Design Interview section\.", "Follow the advice given in Part IV."),
     (r"with the provided course examples", "with the worked examples in Part III"),
     (r"Let's dive a little more into the details", "Let's look more closely at the details"),
@@ -75,7 +82,7 @@ PARTS = {
     "__start__": ("I", "Foundations", "How learning works, what a tech interview really looks like, and the vocabulary you need before you solve a single problem."),
     "Mastering Problem-Solving: Basics": ("II", "The Problem-Solving Method", "A four-step system for any algorithm question, and a practice blueprint that makes the system stick."),
     "Two Sum": ("III", "Worked Problems", "Seven problems solved slowly and in full, including the wrong turns. Try each one yourself before you read on."),
-    "Approaching System Design Interviews": ("IV", "System Design Interviews", "How to approach open-ended design questions, the concepts you will lean on, and how to run the conversation."),
+    "Approaching System Design Interviews": ("IV", "System Design and HR Interviews", "How to approach open-ended design questions, a complete backend example, and how to handle behavioral and HR rounds."),
     "Book Checklist for Acing Your Technical Interview": ("V", "Practice, Plans and Resources", "Checklists, a weekly practice plan, question lists and further reading."),
 }
 CHAPTERS = {  # heading text -> chapter title
@@ -107,7 +114,7 @@ def norm(t):
 
 # ------------------------------------------------------------------ code
 fmt = HtmlFormatter(nowrap=True)
-def code_html(lines):
+def code_html(lines, lexer=None):
     src = "\n".join(l.rstrip() for l in lines)
     s = src
     if re.search(r"^\s*(def |class \w+:|print\(|import |from \w+ import)|:\s*$", s, re.M):
@@ -118,6 +125,10 @@ def code_html(lines):
         lx = JavaLexer()
     else:
         lx = TextLexer()
+    if lexer == "cpp":
+        lx = CppLexer()
+    elif lexer == "java":
+        lx = JavaLexer()
     wide = max(len(l) for l in lines) > 78
     return f'<pre class="code{" wide" if wide else ""}"><code>{highlight(src, lx, fmt).rstrip()}</code></pre>'
 
@@ -138,8 +149,37 @@ def close_quote():
         state["quote"] = None
 
 chap_no = 0
+def emit_practice():
+    prev = state.get("chapter")
+    if prev in NC.PRACTICE:
+        heading(2, "Practice Problems")
+        out.append(f"<p>{NC.PRACTICE_INTRO}</p>")
+        rows = "".join(f"<tr><td>{n}</td><td>{t}</td><td>{d}</td></tr>" for n, t, d in NC.PRACTICE[prev])
+        out.append('<table class="tbl"><thead><tr><th>LeetCode #</th><th>Problem</th><th>Level</th></tr></thead>'
+                   f"<tbody>{rows}</tbody></table>")
+
+def emit_custom(spec):
+    new_chapter(spec["title"])
+    state["problem"] = False
+    for kind, val in spec["body"]:
+        if kind == "h2":
+            heading(2, val)
+        elif kind == "h3":
+            heading(3, val)
+        elif kind == "code":
+            close_lists(); close_quote(); out.append(code_html(val.split("\n")))
+        else:
+            close_lists(); close_quote(); out.append(val)
+
+INSERT_BEFORE = {
+    "Getting to Know the Terminology": [NC.CH_OA],
+    "Book Checklist for Acing Your Technical Interview": [NC.CH_URL, NC.CH_HR],
+}
+
 def new_chapter(title, part=None):
     global chap_no
+    close_lists(); close_quote()
+    emit_practice()
     close_lists(); close_quote()
     if part:
         pid = f"part-{part[0]}"
@@ -206,6 +246,8 @@ for i, b in enumerate(blocks):
     if k in ("h1", "h2", "h3"):
         t = norm(b["text"])
         if t in CHAPTERS:
+            for spec in INSERT_BEFORE.get(t, []):
+                emit_custom(spec)
             title = CHAPTERS[t] or t
             new_chapter(title, PARTS.get(t))
             state["problem"] = t in PROBLEMS
@@ -235,11 +277,14 @@ for i, b in enumerate(blocks):
     if k == "img":
         close_lists(); close_quote()
         tall = b["h"] / b["w"] > 1.15
+        _svg = S + "/work/svg/" + os.path.basename(b["src"]).replace(".png", ".svg")
+        if os.path.exists(_svg):
+            b = dict(b, src=_svg)
         if tall:
-            tag = f'<img src="{B}/{b["src"]}" style="height:2.1in">'
+            tag = f'<img src="{b["src"] if b["src"].startswith("/") else B + "/" + b["src"]}" style="height:2.1in">'
         else:
             pct = min(88, round(b["w"] / 468 * 88))
-            tag = f'<img src="{B}/{b["src"]}" style="width:{pct}%">'
+            tag = f'<img src="{b["src"] if b["src"].startswith("/") else B + "/" + b["src"]}" style="width:{pct}%">'
         prev_b = blocks[i - 1] if i > 0 else None
         if prev_b and prev_b["k"] == "img" and out and out[-1].startswith("<figure"):
             imgs = re.findall(r"<img [^>]+>", out[-1]) + [tag]
@@ -328,7 +373,48 @@ def fill_placeholders(h):
             h = h.replace(f"<!--INCH:{c['id']}-->", box)
     return h
 
-body_html = polish(fill_placeholders(body_html))
+def resolve_tokens(h):
+    nums = {c["title"]: c["num"] for p in parts_seen for c in p["chapters"]}
+    def rep(m):
+        kind, title = m.group(1), m.group(2)
+        if title not in nums:
+            raise KeyError(f"chapter reference to unknown chapter: {title}")
+        return f"Chapter {nums[title]}" if kind == "CH" else str(nums[title])
+    return re.sub(r"@@(CH|N)\[(.+?)\]@@", rep, h)
+
+body_html = polish(resolve_tokens(fill_placeholders(body_html)))
+# ------------------------------------------------------------------ appendices
+def render_items(items):
+    h = []
+    for kind, val in items:
+        if kind in ("h2", "h3"):
+            h.append(f"<{kind}>{html.escape(val)}</{kind}>")
+        elif kind == "code":
+            h.append(code_html(val.split("\n")))
+        else:
+            h.append(val)
+    return "\n".join(h)
+
+APPX = ('<section class="backmatter" id="appA"><h1 class="bm-title">Appendix A: Cheat Sheets</h1>'
+        + render_items(NC.APPENDIX_A) + "</section>")
+SLUGS = [("Two Sum", "two_sum"), ("Missing Numbers", "missing_numbers"), ("Obstacle Grid", "obstacle_grid"),
+         ("Rotate List", "rotate_list"), ("No Repeating Characters", "no_repeating_characters"),
+         ("Point To Next", "point_to_next"), ("Jump Game", "jump_game")]
+APPDIR = S + "/work/code/appendix"
+if all(os.path.exists(f"{APPDIR}/{sl}.{ext}") for _, sl in SLUGS for ext in ("cpp", "java")):
+    parts_b = ['<section class="backmatter" id="appB"><h1 class="bm-title">Appendix B: Solutions in C++ and Java</h1>',
+               "<p>Most code in this book is in Python. Many students in India interview in C++ or Java, so here are the final solutions to the seven worked problems in both languages. Each one follows the same algorithm as the Python version in its chapter, and each has been compiled and tested.</p>"]
+    for title, sl in SLUGS:
+        parts_b.append(f"<h2>{html.escape(title)}</h2>")
+        for lang, ext, lx in (("C++", "cpp", "cpp"), ("Java", "java", "java")):
+            src = open(f"{APPDIR}/{sl}.{ext}").read().rstrip("\n")
+            parts_b.append(f'<p class="appx-lang">{lang}</p>' + code_html(src.split("\n"), lexer=lx))
+    parts_b.append("</section>")
+    APPX += "\n".join(parts_b)
+else:
+    print("WARNING: appendix B sources missing, appendix B skipped")
+APPX = polish(resolve_tokens(APPX))
+
 # ------------------------------------------------------------------ back matter
 SIGNOFF = '<p class="signoff">Deepak Vishwakarma<br>Varanasi, December 2026</p>'
 back = f"""
@@ -337,6 +423,7 @@ back = f"""
 {SIGNOFF}
 </section>
 
+{APPX}
 <section class="backmatter" id="ack"><h1 class="bm-title">Acknowledgements</h1>
 <p>This book was shaped by the students I have taught since 2019: in classrooms at Chitkara University, in workshops across more than two hundred colleges, in ByteSkill batches, and now at Baderia Global Institute in Jabalpur. Your questions, and especially your wrong answers, showed me exactly where explanations break. Thank you.</p>
 <p>Thank you to the teams I learned from at GeeksforGeeks, HackerEarth, Unstop, upGrad and Scaler. Years of writing problems, editorials and learning material with you taught me what makes an explanation stick, and what makes a student close the tab.</p>
@@ -440,6 +527,12 @@ figure {{ margin: 0.2em 0 0.9em; text-align: center; break-inside: avoid; }}
 figure img {{ max-width: 100%; max-height: 2.2in; }}
 figure img + img {{ margin-left: 1.5%; }}
 .res-title {{ font-weight: 700; }}
+table.tbl {{ width: 100%; border-collapse: collapse; margin: 0.2em 0 1em; font-size: 9.2pt; line-height: 1.35; break-inside: avoid; }}
+table.tbl th {{ text-align: left; font-style: italic; font-weight: 700; background: #e2e2e2; padding: 4pt 6pt; }}
+table.tbl td {{ padding: 4pt 6pt; vertical-align: top; text-align: left; }}
+table.tbl tbody tr:nth-child(even) td {{ background: #f1f1f1; }}
+sup {{ font-size: 0.7em; line-height: 0; }}
+.appx-lang {{ font-style: italic; font-weight: 700; margin: 0.6em 0 0.3em; }}
 .eq {{ font-weight: 700; }}
 
 section.backmatter {{ break-before: page; padding-top: 0.45in; }}

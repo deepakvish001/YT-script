@@ -58,6 +58,87 @@ body { string-set: booktitle ""; }
 .fm dd { margin: 0.1em 0 0 0; text-align: justify; }
 """
 
+MAIN_PAGES = len(fitz.open(B + "/main.pdf"))
+
+INDEX_TERMS = [
+    ("Backtracking", r"backtracking"), ("Base 62 encoding", r"base 62|base62"),
+    ("Behavioral interview", r"behavio(u)?ral"), ("Big-O notation", r"big-o"),
+    ("Binary search", r"binary search(?! tree)"), ("Binary search tree", r"binary search tree"),
+    ("Binary tree", r"binary tree"), ("Breadth-first search (BFS)", r"breadth[- ]first|\bBFS\b"),
+    ("Brute force", r"brute[- ]?force"), ("Cache", r"\bcach(e|ing)"),
+    ("Campus placement", r"campus placement|placement drive|placement season"),
+    ("Clarifying questions", r"clarifying question"), ("Class diagram", r"class diagram"),
+    ("Constraints", r"\bconstraints?\b"), ("Deliberate practice", r"deliberate practice"),
+    ("Depth-first search (DFS)", r"depth[- ]first|\bDFS\b"), ("Divide and conquer", r"divide (and|&) conquer"),
+    ("Dynamic programming", r"dynamic[- ]programming"), ("Edge cases", r"edge[- ]cases?"),
+    ("Feedback", r"\bfeedback\b"), ("Flashcards", r"flashcards?"),
+    ("Focused and diffuse modes", r"diffuse"), ("Graph", r"\bgraphs?\b"), ("Greedy algorithms", r"\bgreedy\b"),
+    ("Hash table", r"hash ?tables?|hash ?maps?|hashtable"), ("Heap", r"\bheaps?\b"),
+    ("HR interview", r"\bHR\b"), ("Index (array)", r"\bindices\b"),
+    ("Linked list", r"linked ?lists?"), ("Load balancer", r"load balancer"),
+    ("Long-term memory", r"long-term memory"), ("Memoization", r"memoi[sz]ation"),
+    ("Merge sort", r"merge sort"), ("Model, View, Controller", r"model layer|\bMVC\b|model, view"),
+    ("Neuroplasticity", r"neuroplasticity"), ("Online assessment (OA)", r"online assessment|\bOAs?\b"),
+    ("Onsite interview", r"onsite"), ("Overflow", r"overflow"), ("Partial scoring", r"partial (scoring|marks)"),
+    ("Phone interview", r"phone interview"), ("Pólya, George", r"P[óo]lya"),
+    ("Proctoring", r"proctor"), ("Pseudocode", r"pseudocode"), ("Queue", r"\bqueues?\b"),
+    ("Quick sort", r"quick ?sort"), ("Rate limiting", r"rate-limit|rate limit"),
+    ("Recursion", r"recursi(on|ve)"), ("Sharding", r"\bshard"), ("Short-term memory", r"short-term memory"),
+    ("Sliding window", r"sliding window"), ("Space complexity", r"space complexity"),
+    ("Spaced repetition", r"spaced[- ]repetition"), ("Stack", r"\bstacks?\b"),
+    ("STAR method", r"\bSTAR\b"), ("Story bank", r"story bank"),
+    ("System design", r"system design"), ("Test cases", r"test cases?"),
+    ("Time complexity", r"time complexity"), ("Trade-offs", r"trade-offs?"),
+    ("Trie", r"\btries\b|\btrie\b"), ("Two pointers", r"two pointers|fast and slow"),
+    ("URL shortener", r"url shortener"), ("Whiteboard", r"whiteboard"),
+    ("Two Sum (problem)", r"two sum"), ("Missing Numbers (problem)", r"missing numbers"),
+    ("Obstacle Grid (problem)", r"obstacle grid"), ("Rotate List (problem)", r"rotate list"),
+    ("No Repeating Characters (problem)", r"no repeating characters"),
+    ("Point To Next (problem)", r"point to next"), ("Jump Game (problem)", r"jump game"),
+    ("LeetCode", r"leetcode"), ("HackerRank", r"hackerrank"), ("Glassdoor", r"glassdoor"),
+]
+_MAIN_TEXT = []
+for _pg in fitz.open(B + "/main.pdf"):
+    t = _pg.get_text()
+    t = re.sub(r"(\w)-\n(\w)", r"\1\2", t)
+    _MAIN_TEXT.append(re.sub(r"\s+", " ", t))
+
+def index_html(moff):
+    groups = {}
+    for label, pat in INDEX_TERMS:
+        rx = re.compile(pat, re.I if pat.lower() == pat or "(?" in pat else 0)
+        pages = [i + 1 + moff for i, t in enumerate(_MAIN_TEXT) if rx.search(t)]
+        if not pages:
+            raise ValueError(f"index term not found in book: {label}")
+        if len(pages) > 12:
+            pages = pages[:12]
+        # collapse runs: 12, 13, 14 -> 12-14
+        runs, start, prev = [], pages[0], pages[0]
+        for pg in pages[1:] + [None]:
+            if pg is not None and pg == prev + 1:
+                prev = pg
+                continue
+            runs.append(f"{start}&ndash;{prev}" if prev != start else str(start))
+            if pg is not None:
+                start = prev = pg
+        key = re.sub(r"[^A-Za-z]", "", label)[0].upper() if label[0] != "P" or not label.startswith("Pólya") else "P"
+        groups.setdefault(key, []).append(f'<p class="idx-entry">{html.escape(label)}, {", ".join(runs)}</p>')
+    body = "".join(f'<div class="idx-letter">{k}</div>' + "".join(sorted(v, key=lambda x: re.sub("<[^>]+>", "", x).lower()))
+                   for k, v in sorted(groups.items()))
+    return (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{main_css}"
+            ".idx-cols { columns: 2; column-gap: 0.25in; font-size: 9pt; line-height: 1.4; }"
+            ".idx-letter { font-style: italic; font-weight: 700; font-size: 11pt; margin: 0.5em 0 0.15em; break-after: avoid; }"
+            ".idx-entry { text-align: left; margin: 0 0 0.12em; padding-left: 1em; text-indent: -1em; }"
+            "</style></head><body><section class='backmatter' id='index' style='break-before: auto'>"
+            "<h1 class='bm-title'>Index</h1><div class='idx-cols'>" + body + "</div></section></body></html>")
+
+def back_items():
+    items = [("closing", "Closing Words"), ("appA", "Appendix A: Cheat Sheets")]
+    if "appB" in anchors:
+        items.append(("appB", "Appendix B: Solutions in C++ and Java"))
+    items += [("ack", "Acknowledgements"), ("author", "About the Author")]
+    return items
+
 def link(id_):
     return f"https://goto.local/{id_}"
 
@@ -75,8 +156,9 @@ def toc_html(fpages, moff):
                     t = html.escape(re.sub(r":$", "", html.unescape(t)))
                     r.append(f'<div class="row sec" data-p="{anchors[s_["id"]] + 1 + moff}"><a href="{link(s_["id"])}">{t}</a></div>')
     r.append('<div class="p">Back Matter</div>')
-    for key, lbl in (("closing", "Closing Words"), ("ack", "Acknowledgements"), ("author", "About the Author")):
+    for key, lbl in back_items():
         r.append(f'<div class="row fmrow" data-p="{anchors[key] + 1 + moff}"><a href="{link(key)}">{lbl}</a></div>')
+    r.append(f'<div class="row fmrow" data-p="{MAIN_PAGES + 1 + moff}"><a href="{link("index")}">Index</a></div>')
     r.append("</section>")
     return "\n".join(r)
 
@@ -99,11 +181,12 @@ HOWTO = """
 <section class="fm front" id="howto"><h1>How to Use This Book</h1>
 <p>The book is organized in five parts. You can read it front to back, but each part also stands on its own.</p>
 <dl>
-<dt>Part I &middot; Foundations</dt><dd>How learning works, what a tech interview looks like from the first recruiter call to the onsite rounds, and the vocabulary of data structures and algorithms you need to own.</dd>
+<dt>Part I &middot; Foundations</dt><dd>How learning works, what a tech interview looks like from the first recruiter call to the onsite rounds, how campus placements and online assessments work in India, and the vocabulary of data structures and algorithms you need to own.</dd>
 <dt>Part II &middot; The Problem-Solving Method</dt><dd>The four steps: understand the problem, devise a plan, carry it out, and look back. Then a practice blueprint that uses spaced repetition and reflection so the method sticks.</dd>
-<dt>Part III &middot; Worked Problems</dt><dd>Seven problems solved in full, from Two Sum to Jump Game. Each one follows the same four steps, and each one shows the dead ends as well as the final answer.</dd>
-<dt>Part IV &middot; System Design Interviews</dt><dd>How to approach open-ended design questions and keep the conversation structured.</dd>
+<dt>Part III &middot; Worked Problems</dt><dd>Seven problems solved in full, from Two Sum to Jump Game. Each one follows the same four steps, shows the dead ends as well as the final answer, and ends with five LeetCode problems to practice the same idea.</dd>
+<dt>Part IV &middot; System Design and HR Interviews</dt><dd>How to approach open-ended design questions, a complete URL shortener design, and how to prepare for behavioral and HR rounds.</dd>
 <dt>Part V &middot; Practice, Plans and Resources</dt><dd>A checklist, a sample weekly schedule, curated question lists and further reading.</dd>
+<dt>Appendices and Index</dt><dd>Cheat sheets for quick revision, the seven final solutions in C++ and Java, and an index of key terms.</dd>
 </dl>
 <p><strong>A few suggestions.</strong> Don&rsquo;t try to read this in one sitting. In Part III, stop when you reach a problem statement and attempt it yourself for twenty to thirty minutes before reading on; you will learn far more from your own wrong turns than from mine. Most code is in Python because it reads almost like pseudocode, but practice in the language you will use in the interview. Come back to each worked problem a week later and solve it again from a blank page. And keep a notebook of every mistake you make, because that notebook will become the most valuable book you own.</p>
 <p><strong>Conventions.</strong> Code and identifiers appear in <code>monospace</code>. Shaded boxes marked <span class="note-label">Note</span> contain tips and warnings worth pausing on.</p>
@@ -186,7 +269,7 @@ BACK = """<div class="cv bk"><div class="frame"></div>
 <li>question a problem statement until the hidden constraints appear</li>
 <li>move from a brute-force idea to an optimal solution, one observation at a time</li>
 <li>work through seven complete problems, wrong turns included</li>
-<li>handle system design rounds with a clear structure</li>
+<li>handle online assessments, system design and HR rounds with a clear plan</li>
 <li>practice with spaced repetition so you remember what you learn</li>
 </ul>
 <p>Whether you are preparing for your first campus placement or your next big move, this book will change the way you practice.</p>
@@ -225,6 +308,7 @@ for ed, (coff, pd) in EDITIONS.items():
     d = render(front_html(fpn, moff))
     assert len(d.pages) == front_pages, "front matter length changed"
     d.write_pdf(B + f"/front_{ed}.pdf")
+    render(index_html(moff)).write_pdf(B + f"/index_{ed}.pdf")
 cover_doc.write_pdf(B + "/cover.pdf")
 back_doc.write_pdf(B + "/back.pdf")
 print("front pages", front_pages, "pad", pad)
@@ -244,12 +328,15 @@ def assemble(with_cover):
         out.new_page(width=432, height=648)
     off_main = len(out)
     out.insert_pdf(fitz.open(B + "/main.pdf"))
+    off_index = len(out)
+    out.insert_pdf(fitz.open(B + ("/index_ebook.pdf" if with_cover else "/index_print.pdf")))
     if with_cover:
         if False and len(out) % 2 == 1:
             out.new_page(width=432, height=648)
         out.insert_pdf(fitz.open(B + "/back.pdf"))
     target = {k: off_main + v for k, v in anchors.items()}
     target.update({k: off_front + v for k, v in fa.items()})
+    target["index"] = off_index
     # convert goto.local links into internal jumps
     for pno in range(off_front, off_main):
         page = out[pno]
@@ -275,8 +362,9 @@ def assemble(with_cover):
             if p["num"] != "III":
                 for s_ in c["sections"]:
                     toc.append([3, html.unescape(s_["title"]).rstrip(":"), target[s_["id"]] + 1])
-    for key, lbl in (("closing", "Closing Words"), ("ack", "Acknowledgements"), ("author", "About the Author")):
+    for key, lbl in back_items():
         toc.append([1, lbl, target[key] + 1])
+    toc.append([1, "Index", off_index + 1])
     if with_cover:
         toc.append([1, "Back Cover", len(out)])
     out.set_toc(toc)
