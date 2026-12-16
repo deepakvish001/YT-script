@@ -21,44 +21,44 @@ def roman(n):
     return r
 
 FRONT_CSS = main_css + """
-@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 400 10pt 'EBG'; } }
+@page front { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font: 400 9pt 'LIT'; color: #000; } }
 @page plain { @top-center { content: none; } @bottom-center { content: none; } }
 body { string-set: booktitle ""; }
 .plain { page: plain; }
 .front { page: front; }
-.halftitle { break-after: page; padding-top: 2.4in; text-align: center; }
-.halftitle h1 { font: 500 19pt 'EBG'; letter-spacing: 0.02em; margin: 0; bookmark-level: none; }
-.blank { break-after: page; height: 1px; }
-.titlepage { break-before: right; break-after: page; padding-top: 1.2in; height: 6.1in; position: relative; text-align: center; }
-.titlepage .t { font: 500 30pt/1.12 'EBG'; margin: 0; }
-.titlepage .rule { width: 0.9in; border-top: 0.6pt solid var(--ink); margin: 0.28in auto 0.22in; }
-.titlepage .s { font-style: italic; font-size: 14pt; color: #333; }
-.titlepage .a { position: absolute; bottom: 0.9in; left: 0; right: 0; text-align: center; }
-.titlepage .a .n { font: 500 14pt 'EBG'; letter-spacing: 0.22em; text-transform: uppercase; }
-.titlepage .a .r { font: italic 400 10.5pt 'EBG'; color: var(--muted); margin-top: 0.06in; }
-.titlepage .pub { position: absolute; bottom: 0.25in; left: 0; right: 0; text-align: center; font: 400 8.5pt 'EBG'; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-.copyright { break-after: page; padding-top: 3.1in; font-size: 8.8pt; line-height: 1.42; color: #222; }
-.copyright p { text-align: left; margin: 0 0 0.65em; text-indent: 0 !important; }
-.copyright .ct { font-weight: 600; font-size: 9.5pt; margin-bottom: 0.15em; }
-.dedication { break-before: right; break-after: page; padding-top: 2.4in; text-align: center; font-style: italic; font-size: 12.5pt; line-height: 1.6; }
-.dedication p { text-align: center; text-indent: 0 !important; margin-bottom: 0.8em; }
-.toc { break-before: right; }
-.toc h1, .fm h1 { font: 500 21pt/1.2 'EBG'; text-align: center; margin: 0.75in 0 0.35in; bookmark-level: none; }
-.toc .p { font: 500 8.6pt 'EBG'; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin: 0.9em 0 0.25em; break-after: avoid; }
-.toc .row { margin: 0.02em 0; text-align: left; line-height: 1.34; text-indent: 0 !important; }
-.toc .row::after { content: leader(". ") attr(data-p); font: 400 10pt 'EBG'; color: #222; }
-.toc .ch { font: 500 11pt 'EBG'; margin-top: 0.22em; break-after: avoid; }
-.toc .ch .num { display: inline-block; width: 1.7em; color: var(--accent); }
-.toc .sec { font: italic 400 9.8pt 'EBG'; color: #333; padding-left: 1.7em; }
-.toc .fmrow { font: 400 11pt 'EBG'; }
-.fm { break-before: right; }
+.titlepage { break-after: page; padding-top: 1.0in; height: 6.3in; position: relative; text-align: center; }
+.titlepage .t { font: 700 27pt/1.15 'LIT'; margin: 0; }
+.titlepage .rule { width: 0.8in; border-top: 1.2pt solid #000; margin: 0.25in auto 0.2in; }
+.titlepage .s { font-style: italic; font-size: 13pt; }
+.titlepage .a { position: absolute; bottom: 0.7in; left: 0; right: 0; text-align: center; }
+.titlepage .a .n { font: 700 12.5pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; }
+.titlepage .a .r { font: italic 400 10pt 'LIT'; margin-top: 0.05in; }
+.titlepage .pub { position: absolute; bottom: 0.1in; left: 0; right: 0; text-align: center; font: 500 8pt 'LIT'; letter-spacing: 0.24em; text-transform: uppercase; }
+.copyright { break-after: page; height: 7.5in; position: relative; font-size: 8.2pt; line-height: 1.42; }
+.copyright .ded { text-align: center; font-style: italic; font-size: 11pt; line-height: 1.55; padding-top: 0.5in; }
+.copyright .ded p { text-align: center; text-indent: 0 !important; margin-bottom: 0.5em; }
+.copyright .legal { position: absolute; bottom: 0; left: 0; right: 0; }
+.copyright .legal p { text-align: left; margin: 0 0 0.55em; text-indent: 0 !important; }
+.copyright .ct { font-weight: 700; font-size: 8.8pt; margin-bottom: 0.1em !important; }
+.toc { break-before: page; }
+.toc h1, .fm h1 { font: 700 16.5pt/1.2 'LIT'; margin: 0 0 0.35em; padding-top: 0.45em; border-top: 0.6pt solid #000; bookmark-level: none; }
+.toc .p { font: 700 7.6pt 'LIT'; letter-spacing: 0.22em; text-transform: uppercase; margin: 0.6em 0 0.12em; break-after: avoid; }
+.toc .row { margin: 0; text-align: left; line-height: 1.32; text-indent: 0 !important; }
+.toc .row::after { content: leader(". ") attr(data-p); font: 400 9.2pt 'LIT'; }
+.toc .ch { font: 700 9.6pt 'LIT'; margin-top: 0.15em; }
+.toc .ch .num { display: inline-block; width: 1.7em; }
+.toc .sec { font: 400 8.8pt 'LIT'; padding-left: 1.7em; }
+.toc .fmrow { font: 400 9.6pt 'LIT'; }
+.fm#preface { break-before: page; }
+.fm#howto { margin-top: 1.4em; }
 .fm h1 { string-set: none; }
+.fm h1 + p { text-indent: 0; }
 .fm p { text-align: justify; }
-.fm .leadin { font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10pt; }
-.fm .sig { text-align: right; font-style: italic; margin-top: 1.2em; text-indent: 0 !important; }
-.fm dl { margin: 0.5em 0 0.9em; }
-.fm dt { font-weight: 600; margin-top: 0.55em; }
-.fm dd { margin: 0.05em 0 0 1.2em; }
+.fm .leadin { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 8.8pt; }
+.fm .sig { text-align: right; font-style: italic; margin-top: 0.6em; text-indent: 0 !important; }
+.fm dl { margin: 0.4em 0 0.6em; }
+.fm dt { font-weight: 700; margin-top: 0.35em; }
+.fm dd { margin: 0 0 0 1.1em; }
 .fm dl + p { text-indent: 0; }
 """
 
@@ -116,8 +116,6 @@ HOWTO = """
 
 def front_html(fpages):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{FRONT_CSS}</style></head><body>
-<section class="halftitle plain"><h1>{TITLE}</h1></section>
-<div class="blank plain"></div>
 <section class="titlepage plain">
   <div class="t">Decode Your<br>Coding Interview</div>
   <div class="rule"></div>
@@ -126,16 +124,17 @@ def front_html(fpages):
   <div class="pub">Varanasi &nbsp;·&nbsp; India</div>
 </section>
 <section class="copyright plain">
+<div class="ded"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></div>
+<div class="legal">
 <p class="ct">{TITLE}: {SUB}</p>
 <p>Copyright &copy; 2026 Deepak Vishwakarma. All rights reserved.</p>
 <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the prior written permission of the author, except for brief quotations in reviews and articles.</p>
 <p>The information in this book is provided in good faith and without warranty. Interview formats differ between companies and change over time; the author is not responsible for outcomes arising from the use of this material. Code samples may be used freely for personal practice.</p>
 <p>Company and product names mentioned in this book, including Google, Microsoft, Amazon, ShareChat, LeetCode, HackerRank and others, are trademarks of their respective owners. They are used for identification only and do not imply any affiliation or endorsement.</p>
 <p>First edition, December 2026<br>Published by the author, Varanasi, Uttar Pradesh, India<br>www.parikshaa.org</p>
-<p>Set in EB Garamond and JetBrains Mono.</p>
+<p>Set in Literata and JetBrains Mono.</p>
+</div>
 </section>
-<section class="dedication plain"><p>For every student who opened an offer letter,<br>and a few weeks later, a letter taking it back.</p><p>The skills stay with you.</p></section>
-<div class="blank plain"></div>
 {toc_html(fpages)}
 {PREFACE}
 {HOWTO}
@@ -144,50 +143,50 @@ def front_html(fpages):
 # ---------------- cover
 G = S + "/fonts/ebg/files"
 COVER_CSS = """
-@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
-@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
-@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }
-@font-face { font-family: 'EBG'; src: url('%(G)s/eb-garamond-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-600-normal.woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'LIT'; src: url('%(L)s/literata-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
 @page { size: 6in 9in; margin: 0; }
 html, body { margin: 0; }
-.cv { width: 6in; height: 9in; background: #1c1a4a; color: #fbf4e6; position: relative; overflow: hidden; break-after: page; font-family: 'EBG'; }
+.cv { width: 6in; height: 9in; background: #1c1a4a; color: #fbf4e6; position: relative; overflow: hidden; break-after: page; font-family: 'LIT'; }
 .stripe { position: absolute; left: -0.125in; right: -0.125in; top: -0.125in; height: 0.3in; }
 .stripe span { float: left; height: 100%%; width: 25%%; }
 .c1 { background: #f2a33a; } .c2 { background: #d63a7a; } .c3 { background: #18a39b; } .c4 { background: #3f8fdc; }
-.lab { position: absolute; left: 0.6in; top: 0.58in; font: 600 8pt 'EBG'; letter-spacing: 0.3em; text-transform: uppercase; color: #ffc845; }
+.lab { position: absolute; left: 0.6in; top: 0.58in; font: 600 8pt 'LIT'; letter-spacing: 0.3em; text-transform: uppercase; color: #ffc845; }
 .tiles { position: absolute; left: 0.6in; top: 1.15in; }
 .tile { position: absolute; top: 0; width: 0.68in; height: 0.68in; border-radius: 4pt; font: 700 17pt/0.68in 'JetBrains Mono'; text-align: center; color: #fff; }
 .idx { position: absolute; top: -0.22in; width: 0.68in; text-align: center; font: 400 7pt 'JetBrains Mono'; color: #a9a6d6; }
 .hl { box-shadow: 0 0 0 2.5pt #ffc845; }
 .arc { position: absolute; top: 0.62in; left: 0.34in; width: 0.78in; height: 0.36in; border: 2pt solid #ffc845; border-top: none; border-radius: 0 0 0.4in 0.4in; }
 .tgt { position: absolute; top: 1.02in; left: 0.2in; white-space: nowrap; font: 400 9pt 'JetBrains Mono'; color: #ffc845; }
-.t { position: absolute; left: 0.58in; right: 0.4in; top: 3.05in; font: 600 46pt/1.0 'EBG'; color: #fbf4e6; }
+.t { position: absolute; left: 0.58in; right: 0.4in; top: 3.05in; font: 700 41pt/1.06 'LIT'; color: #fbf4e6; }
 .t .d { color: #ffc845; }
 .rule { position: absolute; left: 0.62in; top: 5.15in; width: 1.1in; height: 3pt; background: #d63a7a; }
-.s { position: absolute; left: 0.62in; right: 0.5in; top: 5.35in; font: italic 400 16pt/1.25 'EBG'; color: #9fd3ff; }
-.steps { position: absolute; left: 0.62in; top: 6.45in; font: 600 9pt 'EBG'; letter-spacing: 0.26em; text-transform: uppercase; color: #6fd1c8; }
+.s { position: absolute; left: 0.62in; right: 0.5in; top: 5.35in; font: italic 400 16pt/1.25 'LIT'; color: #9fd3ff; }
+.steps { position: absolute; left: 0.62in; top: 6.45in; font: 600 9pt 'LIT'; letter-spacing: 0.26em; text-transform: uppercase; color: #6fd1c8; }
 .steps i { font-style: normal; color: #d63a7a; padding: 0 0.3em; }
 .band { position: absolute; left: 0; right: -0.125in; bottom: -0.125in; height: 1.6in; background: #f2a33a; }
-.a { position: absolute; left: 0.62in; bottom: 0.72in; font: 600 17pt 'EBG'; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1a4a; }
-.ar { position: absolute; left: 0.62in; bottom: 0.45in; font: italic 400 10.5pt 'EBG'; color: #2d2a63; }
+.a { position: absolute; left: 0.62in; bottom: 0.72in; font: 600 17pt 'LIT'; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1a4a; }
+.ar { position: absolute; left: 0.62in; bottom: 0.45in; font: italic 400 10.5pt 'LIT'; color: #2d2a63; }
 .bk .band { left: -0.125in; right: 0; height: 0.75in; }
-.bk .q { position: absolute; left: 0.6in; right: 0.55in; top: 0.75in; font: 600 19pt/1.2 'EBG'; color: #ffc845; }
-.bk .body { position: absolute; left: 0.6in; right: 0.6in; top: 1.85in; font: 400 11pt/1.42 'EBG'; color: #f3ecdf; text-align: justify; }
+.bk .q { position: absolute; left: 0.6in; right: 0.5in; top: 0.72in; font: 700 15pt/1.28 'LIT'; color: #ffc845; }
+.bk .body { position: absolute; left: 0.6in; right: 0.6in; top: 1.65in; font: 400 10.6pt/1.48 'LIT'; color: #f3ecdf; text-align: justify; }
 .bk .body p { margin: 0 0 0.6em; }
 .bk ul { margin: 0.1em 0 0.7em; padding-left: 1em; text-align: left; }
 .bk li { margin: 0 0 0.2em; }
 .bk li::marker { color: #ffc845; }
-.bk .au { position: absolute; left: 0.6in; right: 0.6in; bottom: 1.0in; border-top: 0.75pt solid #4a4789; padding-top: 0.14in; font: 400 9.6pt/1.42 'EBG'; color: #cfcbea; text-align: left; }
+.bk .au { position: absolute; left: 0.6in; right: 0.6in; bottom: 1.0in; border-top: 0.75pt solid #4a4789; padding-top: 0.14in; font: 400 8.8pt/1.45 'LIT'; color: #cfcbea; text-align: left; }
 .bk .au b { color: #fbf4e6; font-weight: 600; }
-.bk .links { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.28in; font: 600 8.5pt 'EBG'; letter-spacing: 0.18em; text-transform: uppercase; color: #1c1a4a; }
+.bk .links { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.28in; font: 600 8.5pt 'LIT'; letter-spacing: 0.18em; text-transform: uppercase; color: #1c1a4a; }
 .wrap { position: relative; background: #1c1a4a; overflow: hidden; }
 .wrap .cv { position: absolute; top: 0.125in; overflow: visible; background: none; }
 .spine { position: absolute; top: 0; height: 9.25in; background: #1c1a4a; }
 .spine .st { position: absolute; left: 50%%; top: 50%%; width: 8in; margin-left: -4in; margin-top: -0.1in; transform: rotate(90deg);
-             text-align: center; font: 600 10pt/0.2in 'EBG'; letter-spacing: 0.14em; text-transform: uppercase; color: #fbf4e6; white-space: nowrap; }
+             text-align: center; font: 600 10pt/0.2in 'LIT'; letter-spacing: 0.14em; text-transform: uppercase; color: #fbf4e6; white-space: nowrap; }
 .spine .st b { color: #ffc845; font-weight: 600; }
 .spine .sb { position: absolute; left: 0; right: 0; bottom: 0; height: 1.725in; background: #f2a33a; }
-""" % {"G": G}
+""" % {"G": G, "L": S + "/fonts/lit/package/files"}
 
 TILES = [(2, "#18a39b", True), (7, "#d63a7a", True), (11, "#3f8fdc", False), (15, "#ef6b4a", False), (4, "#7a5cc7", False), (9, "#2f9e5b", False)]
 tiles_html = "".join(
@@ -263,12 +262,12 @@ def assemble(with_cover):
         out.insert_pdf(fitz.open(B + "/cover.pdf"))
     off_front = len(out)
     out.insert_pdf(fitz.open(B + "/front.pdf"))
-    if pad:
+    if pad and not with_cover:
         out.new_page(width=432, height=648)
     off_main = len(out)
     out.insert_pdf(fitz.open(B + "/main.pdf"))
     if with_cover:
-        if len(out) % 2 == 1:
+        if False and len(out) % 2 == 1:
             out.new_page(width=432, height=648)
         out.insert_pdf(fitz.open(B + "/back.pdf"))
     target = {k: off_main + v for k, v in anchors.items()}
@@ -287,7 +286,7 @@ def assemble(with_cover):
     toc = []
     if with_cover:
         toc.append([1, "Cover", 1])
-    toc += [[1, "Title Page", off_front + 3],
+    toc += [[1, "Title Page", off_front + 1],
             [1, "Contents", off_front + fa["contents"] + 1],
             [1, "Preface: The Offer That Never Began", off_front + fa["preface"] + 1],
             [1, "How to Use This Book", off_front + fa["howto"] + 1]]
