@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1244" height="948" viewBox="0 0 1244 948">
+<title>Client architecture: Twitter Feed, Model, Cache and Networking, Disk and Memory Cache</title>
+<defs><marker id="chev" viewBox="0 0 53 57" refX="48.5" refY="28.5" markerWidth="53" markerHeight="57" markerUnits="userSpaceOnUse" orient="auto"><path d="M4.5,4.5 L48.5,28.5 L4.5,52.5" fill="none" stroke="#000000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1244" height="948" fill="#ffffff"/>
+<rect x="529.5" y="1.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="755.5" y="85.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Twitter Feed</text>
+<rect x="529.5" y="284.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="755.5" y="368.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Model</text>
+<rect x="265.5" y="543.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="491.5" y="627.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Cache</text>
+<rect x="789.5" y="543.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="1015.5" y="627.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Networking</text>
+<rect x="1.5" y="802.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="227.5" y="886.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Disk Cache</text>
+<rect x="517.5" y="802.5" width="452" height="144" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="743.5" y="886.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#000000">Memory Cache</text>
+<line x1="754.5" y1="147" x2="754.5" y2="280" stroke="#000000" stroke-width="4.5" stroke-linecap="round" marker-end="url(#chev)"/>
+<line x1="750" y1="430" x2="669" y2="539" stroke="#000000" stroke-width="4.5" stroke-linecap="round" marker-end="url(#chev)"/>
+<line x1="750" y1="430" x2="832" y2="539" stroke="#000000" stroke-width="4.5" stroke-linecap="round" marker-end="url(#chev)"/>
+<line x1="486" y1="689" x2="403" y2="798" stroke="#000000" stroke-width="4.5" stroke-linecap="round" marker-end="url(#chev)"/>
+<line x1="486" y1="689" x2="564" y2="798" stroke="#000000" stroke-width="4.5" stroke-linecap="round" marker-end="url(#chev)"/>
+</svg>

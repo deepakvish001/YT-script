@@ -11,7 +11,7 @@ B = S + "/build"
 blocks = json.load(open(B + "/blocks.json"))
 import sys
 sys.path.insert(0, S)
-from overrides import OV, HEAD_RENAME_EXTRA, CHAPTER_RENAME
+from overrides import OV, HEAD_RENAME_EXTRA, CHAPTER_RENAME, CODE_OV, CREDITS
 import newcontent as NC
 _FIX = S + "/work/code/fixes.json"
 if os.path.exists(_FIX):
@@ -19,6 +19,12 @@ if os.path.exists(_FIX):
         assert blocks[int(_k)]["k"] == "code", f"fix target {_k} is not a code block"
         blocks[int(_k)]["lines"] = _v.rstrip("\n").split("\n")
     print("applied code fixes:", sorted(int(k) for k in json.load(open(_FIX))))
+for _i, _pairs in CODE_OV.items():
+    _src = "\n".join(blocks[_i]["lines"])
+    for _a, _b in _pairs:
+        assert _a in _src, f"code edit target not found in block {_i}: {_a}"
+        _src = _src.replace(_a, _b)
+    blocks[_i]["lines"] = _src.split("\n")
 for _i, _v in OV.items():
     if _v is None:
         blocks[_i]["k"] = "skip"
@@ -55,6 +61,7 @@ EDITS = [
     (r"with the provided course examples", "with the worked examples in Part III"),
     (r"Let's dive a little more into the details", "Let's look more closely at the details"),
     (r"^Cool\. We sorted", "Good. We sorted"),
+    (r"The Math\.max in line 13", "The <code>max()</code> call on line 10"),
     (r"This set of articles I authored covers", "A set of articles covering"),
     (r"\bdelves into\b", "goes into"),
     (r"\bdelve into\b", "dig into"),
@@ -129,8 +136,9 @@ def code_html(lines, lexer=None):
         lx = CppLexer()
     elif lexer == "java":
         lx = JavaLexer()
-    wide = max(len(l) for l in lines) > 78
-    return f'<pre class="code{" wide" if wide else ""}"><code>{highlight(src, lx, fmt).rstrip()}</code></pre>'
+    longest = max(len(l) for l in lines)
+    cls = " wider" if longest > 73 else (" wide" if longest > 64 else "")
+    return f'<pre class="code{cls}"><code>{highlight(src, lx, fmt).rstrip()}</code></pre>'
 
 # ------------------------------------------------------------------ assemble body
 chapters = []   # list of dict(part, title, id, html list)
@@ -256,6 +264,10 @@ for i, b in enumerate(blocks):
                 heading(2, t)
             continue
         if state["problem"]:
+            if t == "Understand The Problem" and state.get("credited") != state["chapter"]:
+                close_lists(); close_quote()
+                out.append(f'<p class="credit">Problem adapted from {CREDITS[state["chapter"]]}.</p>')
+                state["credited"] = state["chapter"]
             if k == "h2" and t in CANON:
                 heading(2, t)
             elif k == "h3" and (t.startswith("Given") or t.startswith("Example")):
@@ -515,6 +527,7 @@ pre.code {{ font-family: 'JetBrains Mono', monospace; font-weight: 500; font-var
            font-size: 8pt; line-height: 1.5; background: #f0f0f0; color: #000;
            padding: 0.6em 0.75em; margin: 0 0 0.9em; white-space: pre-wrap; orphans: 3; widows: 3; hyphens: none; text-align: left; }}
 pre.code.wide {{ font-size: 7.1pt; }}
+pre.code.wider {{ font-size: 6.3pt; }}
 pre.code code {{ font-size: 1em; background: none; padding: 0; }}
 pre.code span {{ color: #000; }}
 pre.code .k, pre.code .kn, pre.code .kd, pre.code .kc, pre.code .kr, pre.code .ow {{ font-weight: 700; }}
@@ -527,6 +540,8 @@ figure {{ margin: 0.2em 0 0.9em; text-align: center; break-inside: avoid; }}
 figure img {{ max-width: 100%; max-height: 2.2in; }}
 figure img + img {{ margin-left: 1.5%; }}
 .res-title {{ font-weight: 700; }}
+.url {{ font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; word-break: break-all; hyphens: none; }}
+p.credit {{ font-style: italic; font-size: 9pt; text-align: left; margin: 0.4em 0 1em; }}
 table.tbl {{ width: 100%; border-collapse: collapse; margin: 0.2em 0 1em; font-size: 9.2pt; line-height: 1.35; break-inside: avoid; }}
 table.tbl th {{ text-align: left; font-style: italic; font-weight: 700; background: #e2e2e2; padding: 4pt 6pt; }}
 table.tbl td {{ padding: 4pt 6pt; vertical-align: top; text-align: left; }}

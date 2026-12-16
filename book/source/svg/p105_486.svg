@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="610" viewBox="0 0 1108 610">
+<title>Node 2 highlighted; its children linked: 4 points to 5</title>
+<defs><marker id="ah" viewBox="0 0 16 12" refX="4.8" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L16,6 L0,12 Z" fill="#000000"/></marker></defs>
+<rect x="0" y="0" width="1108" height="610" fill="#ffffff"/>
+<text x="748" y="103.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="39" font-weight="normal" text-anchor="start" fill="#000000">NULL</text>
+<text x="990" y="314" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="39" font-weight="normal" text-anchor="start" fill="#000000">NULL</text>
+<line x1="415.96" y1="149.99" x2="292.54" y2="238.07" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="531.04" y1="149.99" x2="651.8" y2="238.21" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="166.53" y1="361.47" x2="103.83" y2="425.22" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="280.29" y1="364.12" x2="343.96" y2="425.17" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="663.15" y1="362.74" x2="598.08" y2="425.24" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="775.24" y1="364.05" x2="838.06" y2="425.26" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="307.2" y1="303.5" x2="625.8" y2="303.5" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="177.6" y1="516.5" x2="260" y2="516.5" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="555.9" y1="91" x2="712.8" y2="91" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="802.3" y1="303.5" x2="957.8" y2="303.5" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="473.5" cy="91" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="473.5" y="109.72" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">1</text>
+<circle cx="224.8" cy="303.2" r="81.4" fill="#d62828" stroke="#000000" stroke-width="2"/>
+<text x="224.8" y="321.92" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="719.9" cy="303" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="719.9" y="321.72" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">3</text>
+<circle cx="95.2" cy="516.1" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="95.2" y="534.82" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">4</text>
+<circle cx="354.1" cy="515.8" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="354.1" y="534.52" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">5</text>
+<circle cx="590.1" cy="515.9" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="590.1" y="534.62" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">6</text>
+<circle cx="849.5" cy="515.9" r="81.4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="849.5" y="534.62" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#000000">7</text>
+</svg>

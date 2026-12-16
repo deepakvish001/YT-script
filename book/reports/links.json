@@ -1,0 +1,248 @@
+[
+  {
+    "name": "Cracking the Coding Interview (book)",
+    "status": "active",
+    "url": "https://www.crackingthecodinginterview.com/",
+    "note": "6th edition (2015) is current; HTTP 200 on 2026-12-16. Print: crackingthecodinginterview.com"
+  },
+  {
+    "name": "Programming Interviews Exposed (book)",
+    "status": "active",
+    "url": "https://www.wiley.com/en-us/Programming+Interviews+Exposed%3A+Coding+Your+Way+Through+the+Interview%2C+4th+Edition-p-9781119418474",
+    "note": "4th ed., Wiley/Wrox 2018 (Mongan, Kindler, Giguere). Wiley page blocks bots (Cloudflare); edition confirmed via O'Reilly listing. Print: ISBN 978-1-119-41847-4"
+  },
+  {
+    "name": "Introduction to Algorithms (CLRS, book)",
+    "status": "active",
+    "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+    "note": "4th edition, MIT Press 2022. Print: mitpress.mit.edu/9780262046305 (ISBN 978-0-262-04630-5)"
+  },
+  {
+    "name": "The Algorithm Design Manual (book)",
+    "status": "active",
+    "url": "https://algorist.com/",
+    "note": "3rd edition, Springer 2020 (ISBN 978-3-030-54255-9); author site HTTP 200. Print: algorist.com"
+  },
+  {
+    "name": "How to Solve It - George Polya (book)",
+    "status": "active",
+    "url": "https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it",
+    "note": "Princeton Science Library edition, foreword by John H. Conway. Print: ISBN 978-0-691-16407-6"
+  },
+  {
+    "name": "Hired In Tech - Algorithm Design",
+    "status": "moved",
+    "url": "https://www.hiredintech.com/algorithms",
+    "note": "Site migrated; old /classrooms/... URLs return 404 (see hiredintech.com/site-migration). Print: hiredintech.com/algorithms"
+  },
+  {
+    "name": "Hired In Tech - System Design",
+    "status": "moved",
+    "url": "https://www.hiredintech.com/system-design",
+    "note": "Same migration. Print: hiredintech.com/system-design"
+  },
+  {
+    "name": "Hired In Tech - Soft Skills",
+    "status": "moved",
+    "url": "https://www.hiredintech.com/soft-skills",
+    "note": "Same migration. Print: hiredintech.com/soft-skills"
+  },
+  {
+    "name": "Palantir blog - The Coding Interview",
+    "status": "defunct",
+    "url": "http://www.palantir.com/2011/10/the-coding-interview/",
+    "note": "Original 2011 URL now redirects to palantir.com/404. Replacement: Tech Interview Handbook, https://www.techinterviewhandbook.org/coding-interview-techniques/ (HTTP 200), or cite a Wayback Machine copy (not verified in this check)."
+  },
+  {
+    "name": "Palantir blog - How to Ace a Systems Design Interview",
+    "status": "defunct",
+    "url": "http://www.palantir.com/2011/10/how-to-ace-a-systems-design-interview/",
+    "note": "Original 2011 URL now redirects to palantir.com/404. Replacement: System Design Primer, https://github.com/donnemartin/system-design-primer (seen in search; GitHub not HTTP-checked from here), or Hired In Tech System Design."
+  },
+  {
+    "name": "How a Googler Solves Coding Problems (article)",
+    "status": "active",
+    "url": "https://medium.com/@steve_45636/how-a-googler-solves-coding-problems-ec5d59e73ec5",
+    "note": "Steve Merritt, Medium, 27 Feb 2019. Indexed by search; Medium blocks automated fetches (403). Long URL: use a redirect or QR code in print."
+  },
+  {
+    "name": "7 Tips to Ace a Whiteboard Programming Interview (article)",
+    "status": "renamed",
+    "url": "https://medium.com/@steve_45636/6-tips-to-ace-a-whiteboard-programming-interview-f06c1b378bc6",
+    "note": "Steve Merritt, Medium 2019; current title '7 tips to ace a programming interview' (URL slug says 6-tips). Update the title in the book; use a redirect or QR code in print."
+  },
+  {
+    "name": "Interview Cake",
+    "status": "active",
+    "url": "https://www.interviewcake.com/",
+    "note": "HTTP 200. Print: interviewcake.com"
+  },
+  {
+    "name": "Grokking the Coding Interview: Patterns for Coding Questions",
+    "status": "moved",
+    "url": "https://www.designgurus.io/course/grokking-the-coding-interview",
+    "note": "Original course moved from Educative to Design Gurus and is now titled 'Grokking the Coding Interview Patterns'. The old Educative URL redirects to Educative's own different course (educative.io/courses/grokking-coding-interview). Print: designgurus.io/course/grokking-the-coding-interview"
+  },
+  {
+    "name": "Google - Example Coding/Engineering Interview (video)",
+    "status": "active",
+    "url": "https://www.youtube.com/watch?v=XKu_SEDAykw",
+    "note": "'How to: Work at Google - Example Coding/Engineering Interview', Life at Google channel (verified via YouTube oEmbed). Print: youtu.be/XKu_SEDAykw"
+  },
+  {
+    "name": "Pramp",
+    "status": "moved",
+    "url": "https://www.aced.io/practice",
+    "note": "Since July 2024 new Pramp sessions run on Aced Practice; Exponent rebranded as 'Aced (formerly Exponent)' and tryexponent.com redirects to aced.io. pramp.com still serves a landing page. Print: aced.io/practice"
+  },
+  {
+    "name": "Intro to Architecture and Systems Design Interviews (video)",
+    "status": "active",
+    "url": "https://www.youtube.com/watch?v=ZgdS0EUmn70",
+    "note": "'Episode 06: Intro to Architecture and Systems Design Interviews', Jackson Gabbard (verified via oEmbed). Print: youtu.be/ZgdS0EUmn70"
+  },
+  {
+    "name": "Grokking the System Design Interview",
+    "status": "moved",
+    "url": "https://www.designgurus.io/course/grokking-the-system-design-interview",
+    "note": "'The Original Course' now at Design Gurus. Educative sells a different, rewritten course under the same name at educative.io/courses/grokking-the-system-design-interview; specify which one. Print: designgurus.io/course/grokking-the-system-design-interview"
+  },
+  {
+    "name": "Designing Google Docs - system design interview (video)",
+    "status": "unidentified",
+    "url": "",
+    "note": "Book gives no channel; several videos with this name exist and none could be pinned down. Name the exact video, or replace it with the written breakdown https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-docs (HTTP 200)."
+  },
+  {
+    "name": "Anatomy of a System Design Interview (article)",
+    "status": "active",
+    "url": "https://dev.to/fahimulhaq/anatomy-of-a-system-design-interview",
+    "note": "Fahim ul Haq; originally on Hackernoon, cross-posted on dev.to (HTTP 200)."
+  },
+  {
+    "name": "Crack the System Design Interview (article)",
+    "status": "active",
+    "url": "https://tianpan.co/notes/2016-02-13-crack-the-system-design-interview",
+    "note": "Tian Pan (puncsky), 2016; HTTP 200."
+  },
+  {
+    "name": "How NOT to Design Netflix in Your 45-Minute System Design Interview (article)",
+    "status": "active",
+    "url": "https://hackernoon.com/how-not-to-design-netflix-in-your-45-minute-system-design-interview-64953391a054",
+    "note": "Fahim ul Haq; also https://dev.to/fahimulhaq/how-not-to-design-netflix-in-your-45-minute-system-design-interview (both HTTP 200). Long URL: use a redirect or QR code in print."
+  },
+  {
+    "name": "Intro to Behavioral Interviews (video)",
+    "status": "active",
+    "url": "https://www.youtube.com/watch?v=PJKYqLP6MRE",
+    "note": "'Episode 07: Intro to Behavioural Interviews' (British spelling), Jackson Gabbard (verified via oEmbed). Print: youtu.be/PJKYqLP6MRE"
+  },
+  {
+    "name": "Clean Code (book)",
+    "status": "active",
+    "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780135398548",
+    "note": "2nd edition published Sep/Oct 2025 (Pearson/Addison-Wesley); 1st edition 2008. Update the edition reference. Print: ISBN 978-0-13-539854-8"
+  },
+  {
+    "name": "The Pragmatic Programmer (book)",
+    "status": "active",
+    "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
+    "note": "20th Anniversary Edition (2019), subtitle 'Your Journey to Mastery'. The book uses the old 1999 subtitle 'From Journeyman to Master'. Print: pragprog.com/titles/tpp20"
+  },
+  {
+    "name": "Code Complete (book)",
+    "status": "active",
+    "url": "https://www.microsoftpressstore.com/store/code-complete-9780735619678",
+    "note": "2nd edition, Microsoft Press 2004. Print: ISBN 978-0-7356-1967-8"
+  },
+  {
+    "name": "Peak: Secrets from the New Science of Expertise (book)",
+    "status": "active",
+    "url": "https://www.penguin.co.uk/books/421170/peak-by-anders-ericsson/9781473545915",
+    "note": "Ericsson & Pool, 2016 (US: HMH/Eamon Dolan, ISBN 978-0-544-45623-5; UK: Bodley Head). The UK page comes from search and was not HTTP-checked. Print: cite ISBN."
+  },
+  {
+    "name": "Make It Stick (book)",
+    "status": "active",
+    "url": "https://www.hup.harvard.edu/books/9780674729018",
+    "note": "Harvard University Press (HTTP 200). makeitstick.net did not respond during the check. Print: ISBN 978-0-674-72901-8"
+  },
+  {
+    "name": "A Mind for Numbers (book)",
+    "status": "active",
+    "url": "https://barbaraoakley.com/books/a-mind-for-numbers/",
+    "note": "Barbara Oakley, TarcherPerigee/Penguin 2014 (ISBN 978-0-399-16524-5); author page HTTP 200. Print: barbaraoakley.com"
+  },
+  {
+    "name": "The Brain That Changes Itself (book)",
+    "status": "active",
+    "url": "https://www.penguinrandomhouse.com/books/291041/the-brain-that-changes-itself-by-norman-doidge-md/",
+    "note": "Norman Doidge, Penguin 2007 (ISBN 978-0-14-311310-2); author site normandoidge.com HTTP 200. Print: normandoidge.com"
+  },
+  {
+    "name": "The Art of Learning (book)",
+    "status": "active",
+    "url": "https://www.joshwaitzkin.com/",
+    "note": "Josh Waitzkin, Free Press 2007; official site HTTP 200. Print: joshwaitzkin.com"
+  },
+  {
+    "name": "Learning to Learn series (University of Arizona)",
+    "status": "moved",
+    "url": "https://academicaffairs.arizona.edu/l2l",
+    "note": "Old http://academicaffairs.arizona.edu/learning2learn redirects here; the page is titled 'The Learning to Learn Series'. Print: academicaffairs.arizona.edu/l2l"
+  },
+  {
+    "name": "LeetCode Patterns",
+    "status": "active",
+    "url": "https://seanprashad.com/leetcode-patterns/",
+    "note": "Sean Prashad; HTTP 200. Print: seanprashad.com/leetcode-patterns"
+  },
+  {
+    "name": "HackerRank",
+    "status": "active",
+    "url": "https://www.hackerrank.com/",
+    "note": "HTTP 200. Print: hackerrank.com"
+  },
+  {
+    "name": "Codeforces",
+    "status": "active",
+    "url": "https://codeforces.com/",
+    "note": "Site up; Cloudflare challenge blocked the automated content check. Print: codeforces.com"
+  },
+  {
+    "name": "CodeSignal",
+    "status": "active",
+    "url": "https://codesignal.com/learn",
+    "note": "Homepage now pitches an enterprise skills/hiring platform; practice lives under CodeSignal Learn (learn.codesignal.com redirects here). Print: codesignal.com/learn"
+  },
+  {
+    "name": "Glassdoor",
+    "status": "active",
+    "url": "https://www.glassdoor.com/",
+    "note": "Legally merged into Indeed, Inc. effective 1 July 2026; brand, product and anonymous reviews continue (Reworked, 24 Jul 2026). Print: glassdoor.com"
+  },
+  {
+    "name": "Quora",
+    "status": "active",
+    "url": "https://www.quora.com/",
+    "note": "Site up (Cloudflare challenge blocked the automated content check). Print: quora.com"
+  },
+  {
+    "name": "Evernote",
+    "status": "active",
+    "url": "https://evernote.com/",
+    "note": "Owned by Bending Spoons; free plan limited (50 notes, 1 notebook since Dec 2023). Print: evernote.com"
+  },
+  {
+    "name": "Quizlet",
+    "status": "active",
+    "url": "https://quizlet.com/",
+    "note": "Site up (CAPTCHA blocked the automated content check). Print: quizlet.com"
+  },
+  {
+    "name": "Productivity Principles - How To Be Productive (article; in the book, not in the task list)",
+    "status": "unidentified",
+    "url": "",
+    "note": "No matching article found; add the author and URL or drop it."
+  }
+]

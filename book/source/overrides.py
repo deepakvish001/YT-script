@@ -446,3 +446,69 @@ CHAPTER_RENAME = {
     "The Algorithm Practice Blueprint": "Practicing Algorithms",
     "Less Content, More Practice: Focus on Action": "Less Content, More Practice",
 }
+
+# ---------------- verified fixes from code testing, plagiarism check and link check
+def U(t, url):
+    return f"{t}<br><span class=\"url\">{url}</span>"
+
+OV.update({
+    # Point To Next: own wording for the definition, correct line numbers, correct space bound
+    1262: "<em>*A perfect binary tree is one where every level is completely filled: each non-leaf node has two children, and every leaf is at the same depth.</em>",
+    1374: "<code>O(log N)</code> for the recursion stack, because a perfect binary tree with N nodes has a height of about log N.",
+    1380: "Line 2 handles an edge case: an empty tree.",
+    1381: "Lines 4&ndash;5 handle the leaf nodes.",
+    1382: "Line 7 keeps the root in a separate variable, so we can still recurse from it on line 14.",
+    1383: "Line 8 adds a loop so we can handle multiple nodes on the same level.",
+    1384: "Line 9 connects the two children of a node.",
+    1385: "Line 10 avoids a crash when there is no subtree to the right of the node.",
+    1386: "Line 11 connects two neighboring subtrees.",
+    1387: "Line 14 recurses so we can repeat the process for the next level of the tree.",
+    # Grokking pairings corrected
+    1859: "Maximum Sum Subarray of Size K Equivalent: Maximum Average Subarray I",
+    1905: "Sum of Path Numbers Equivalent: Sum Root to Leaf Numbers",
+    1917: "Balanced Parenthesis Equivalent: Generate Parentheses",
+    1924: "Search in a Sorted Infinite Array Equivalent: Search in a Sorted Array of Unknown Size (Premium)",
+    1932: "Top &lsquo;K&rsquo; Numbers Equivalent: Kth Largest Element in an Array",
+    1949: "0/1 Knapsack Equivalent: Partition Equal Subset Sum (closest)",
+    1957: "All Tasks Scheduling Orders Equivalent: Course Schedule II, returning every valid order",
+    # resources: current names and links (checked December 2026)
+    1972: S("Hired In Tech - Algorithm Design (Course / Articles)", U("A series of articles on approaches to algorithm design.", "hiredintech.com/algorithms")),
+    1973: S("Tech Interview Handbook: Coding Interview Techniques (Article)", U("A free, regularly updated guide to working through coding questions in an interview.", "techinterviewhandbook.org/coding-interview-techniques")),
+    1974: S("How A Googler Solves Coding Problems (Article)", U("A step-by-step strategy for working through a coding problem from start to finish, by Steve Merritt.", "medium.com/@steve_45636")),
+    1975: S("7 Tips to Ace a Programming Interview (Article)", U("Practical advice for real interviews, by the same author.", "medium.com/@steve_45636")),
+    1976: S("Interview Cake (Course / Articles)", U("A course that explains problems in depth. The site also has free articles on interview topics.", "interviewcake.com")),
+    1977: S("Grokking the Coding Interview Patterns (Course)", U("Teaches problem-solving by pattern. It started on Educative and is now offered by Design Gurus. I haven't taken it myself, but it is widely recommended.", "designgurus.io/course/grokking-the-coding-interview")),
+    1978: S("Google: Example Coding/Engineering Interview (Video)", U("A mock algorithm interview, useful for seeing how a real one flows.", "youtu.be/XKu_SEDAykw")),
+    1979: S("Aced Practice, formerly Pramp (Tool)", U("Practice live mock interviews with other people. Solving problems while someone watches is a skill of its own.", "aced.io/practice")),
+    1983: S("Intro to Architecture and Systems Design Interviews (Video)", U("An overview of how system design interviews work at large tech companies, by Jackson Gabbard.", "youtu.be/ZgdS0EUmn70")),
+    1984: S("Hired In Tech - System Design (Course / Articles)", U("A set of articles on system design.", "hiredintech.com/system-design")),
+    1985: S("The System Design Primer (Article)", U("A free, open-source guide to system design concepts, with practice questions.", "github.com/donnemartin/system-design-primer")),
+    1986: S("Grokking the System Design Interview (Course)", U("The original course, now offered by Design Gurus. I haven't taken it, but it is often recommended, especially for back-end developers.", "designgurus.io/course/grokking-the-system-design-interview")),
+    1987: None,
+    1988: S("Anatomy of a System Design Interview (Article)", U("An overview of how to approach system design interviews, by Fahim ul Haq.", "dev.to/fahimulhaq/anatomy-of-a-system-design-interview")),
+    1989: S("Crack The System Design Interview (Article)", U("A collection of tips for system design interviews, by Tian Pan.", "tianpan.co/notes/2016-02-13-crack-the-system-design-interview")),
+    1990: S("How NOT To Design Netflix in Your 45-Minute System Design Interview (Article)", U("A different take on system design interviews, with useful tips, by Fahim ul Haq.", "dev.to/fahimulhaq")),
+    1992: S("Intro to Behavioural Interviews (Video)", U("An overview of behavioral interviews at large tech companies, by Jackson Gabbard.", "youtu.be/PJKYqLP6MRE")),
+    1993: S("Hired In Tech - Soft Skills (Course / Articles)", U("Articles on the soft skills that interviews test.", "hiredintech.com/soft-skills")),
+    1996: S("Clean Code: A Handbook of Agile Software Craftsmanship (Book)", "How to write clean, maintainable code. A second edition came out in 2025."),
+    1997: S("The Pragmatic Programmer, 20th Anniversary Edition (Book)", "Practical habits of good programmers."),
+    2006: S("Learning to Learn (Article series)", U("Short guides to effective study techniques from the University of Arizona.", "academicaffairs.arizona.edu/l2l")),
+    2007: None, 2008: None, 2009: None,
+    1706: "Going from your normal routine to three or more hours of practice a day is a big change, and it is easy for productivity to slip. Expect this, and keep adjusting your routine until it holds.",
+})
+
+# small corrections inside code blocks: block -> [(old, new)]
+CODE_OV = {
+    695: [("numbers = [4, 2, 7, 1, 6]", "numbers = [4, 2, 2, 1, 4]")],
+}
+
+# source credit shown under each worked problem's statement
+CREDITS = {
+    "Two Sum": "LeetCode problem 1, Two Sum",
+    "Missing Numbers": "LeetCode problem 448, Find All Numbers Disappeared in an Array",
+    "Obstacle Grid": "LeetCode problem 63, Unique Paths II",
+    "Rotate List": "LeetCode problem 61, Rotate List",
+    "No Repeating Characters": "LeetCode problem 3, Longest Substring Without Repeating Characters",
+    "Point To Next": "LeetCode problem 116, Populating Next Right Pointers in Each Node",
+    "Jump Game": "LeetCode problem 55, Jump Game",
+}

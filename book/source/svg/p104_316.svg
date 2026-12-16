@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="398" viewBox="0 0 670 398">
+<title>Tree with root 1 highlighted and children 2 and 3</title>
+<defs><marker id="ah" viewBox="0 0 16 12" refX="4.8" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L16,6 L0,12 Z" fill="#000000"/></marker></defs>
+<rect x="0" y="0" width="670" height="398" fill="#ffffff"/>
+<line x1="278.75" y1="151.21" x2="156.01" y2="238.61" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="396.46" y1="148.55" x2="512.57" y2="238.54" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="336.3" cy="92.1" r="81.5" fill="#d62828" stroke="#000000" stroke-width="2"/>
+<text x="336.3" y="111.9" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="55" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<circle cx="88.1" cy="303.7" r="81.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="88.1" y="323.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="55" font-weight="bold" text-anchor="middle" fill="#000000">2</text>
+<circle cx="580.6" cy="303.6" r="81.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="580.6" y="323.4" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="55" font-weight="bold" text-anchor="middle" fill="#000000">3</text>
+</svg>

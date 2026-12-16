@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1864" height="654" viewBox="0 0 1864 654">
+<title>4 by 10 obstacle grid with a green path from Start to End</title>
+<rect x="0" y="0" width="1864" height="654" fill="#ffffff"/>
+<rect x="4" y="4" width="186" height="167" fill="#7fd18b"/>
+<rect x="4" y="171" width="186" height="152" fill="#7fd18b"/>
+<rect x="4" y="323" width="186" height="156" fill="#7fd18b"/>
+<rect x="190" y="323" width="185" height="156" fill="#7fd18b"/>
+<rect x="375" y="323" width="186" height="156" fill="#7fd18b"/>
+<rect x="561" y="323" width="185" height="156" fill="#7fd18b"/>
+<rect x="746" y="323" width="185.5" height="156" fill="#7fd18b"/>
+<rect x="931.5" y="323" width="185.5" height="156" fill="#7fd18b"/>
+<rect x="931.5" y="479" width="185.5" height="170" fill="#7fd18b"/>
+<rect x="1117" y="479" width="185.5" height="170" fill="#7fd18b"/>
+<rect x="1302.5" y="479" width="185.5" height="170" fill="#7fd18b"/>
+<rect x="1488" y="479" width="185" height="170" fill="#7fd18b"/>
+<rect x="1673" y="479" width="186" height="170" fill="#7fd18b"/>
+<line x1="4" y1="2.75" x2="4" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="190" y1="2.75" x2="190" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="375" y1="2.75" x2="375" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="561" y1="2.75" x2="561" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="746" y1="2.75" x2="746" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="931.5" y1="2.75" x2="931.5" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="1117" y1="2.75" x2="1117" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="1302.5" y1="2.75" x2="1302.5" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="1488" y1="2.75" x2="1488" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="1673" y1="2.75" x2="1673" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="1859" y1="2.75" x2="1859" y2="650.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="4" x2="1860.25" y2="4" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="171" x2="1860.25" y2="171" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="323" x2="1860.25" y2="323" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="479" x2="1860.25" y2="479" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="649" x2="1860.25" y2="649" stroke="#000000" stroke-width="2.5"/>
+<text x="97" y="75" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#000000">Start</text>
+<text x="1766" y="601" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#000000">End</text>
+<text x="468" y="273" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="80" font-weight="bold" text-anchor="middle" fill="#000000">X</text>
+<text x="1209.75" y="427" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="80" font-weight="bold" text-anchor="middle" fill="#000000">X</text>
+<text x="838.75" y="590" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="80" font-weight="bold" text-anchor="middle" fill="#000000">X</text>
+</svg>
