@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="2429" viewBox="0 0 1120 2429">
+<title>Wireframe: Twitter feed screen</title>
+<rect x="0" y="0" width="1120" height="2429" fill="#efefef"/>
+<rect x="0" y="0" width="1120" height="185" fill="#707070"/>
+<rect x="12" y="12" width="1096" height="159" fill="#ffffff"/>
+<text x="560" y="115" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="#707070">Twitter</text>
+<text x="0" y="0" transform="translate(988,107) skewX(-12)" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="bold" text-anchor="middle" fill="#0076ff">Search</text>
+<rect x="0" y="185" width="1120" height="291" fill="#ffffff"/>
+<rect x="0" y="185" width="3" height="291" fill="#707070"/>
+<rect x="1117" y="185" width="3" height="291" fill="#707070"/>
+<rect x="0" y="473" width="1120" height="3" fill="#707070"/>
+<ellipse cx="123.5" cy="288.5" rx="69" ry="66.5" fill="#ffffff" stroke="#707070" stroke-width="2"/>
+<text x="226" y="280" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="56" font-weight="normal" text-anchor="start" fill="#707070">Jane Doe</text>
+<text x="228" y="341" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="normal" text-anchor="start" fill="#666666">I had a great time doing system design today!</text>
+<rect x="0" y="476" width="1120" height="290" fill="#ffffff"/>
+<rect x="0" y="476" width="3" height="290" fill="#707070"/>
+<rect x="1117" y="476" width="3" height="290" fill="#707070"/>
+<rect x="0" y="763" width="1120" height="3" fill="#707070"/>
+<ellipse cx="123.5" cy="579.5" rx="69" ry="66.5" fill="#ffffff" stroke="#707070" stroke-width="2"/>
+<text x="226" y="571" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="56" font-weight="normal" text-anchor="start" fill="#707070">Foo Bar</text>
+<text x="228" y="632" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="33" font-weight="normal" text-anchor="start" fill="#666666">The algorithm interviews went well.</text>
+</svg>

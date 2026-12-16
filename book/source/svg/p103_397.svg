@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="594" viewBox="0 0 920 594">
+<title>Perfect binary tree with nodes 1 to 7</title>
+<defs><marker id="ah" viewBox="0 0 16 12" refX="4.8" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L16,6 L0,12 Z" fill="#000000"/></marker></defs>
+<rect x="0" y="0" width="920" height="594" fill="#ffffff"/>
+<line x1="405.16" y1="148.8" x2="284.23" y2="232.59" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="517.84" y1="148.8" x2="636.69" y2="230.62" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="162.12" y1="355.79" x2="97.38" y2="413.66" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="272.07" y1="355.99" x2="337.57" y2="413.71" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="646.46" y1="355.44" x2="581.38" y2="413.47" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="756.83" y1="355.74" x2="818.82" y2="413.38" stroke="#000000" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="461.5" cy="90.6" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="461.5" y="108.24" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">1</text>
+<circle cx="217.2" cy="296.4" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="217.2" y="314.04" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">2</text>
+<circle cx="701.8" cy="296.3" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="701.8" y="313.94" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">3</text>
+<circle cx="90.9" cy="502.6" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="90.9" y="520.24" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">4</text>
+<circle cx="344.2" cy="502.6" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="344.2" y="520.24" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">5</text>
+<circle cx="574.9" cy="502.4" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="574.9" y="520.04" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">6</text>
+<circle cx="828" cy="502.5" r="80" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="828" y="520.14" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="49" font-weight="bold" text-anchor="middle" fill="#000000">7</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="497" viewBox="0 0 732 497">
+<title>Path along the top row then down the right column</title>
+<rect x="0" y="0" width="732" height="497" fill="#ffffff"/>
+<rect x="4" y="4" width="189" height="166.5" fill="#7fd18b"/>
+<rect x="193" y="4" width="175" height="166.5" fill="#7fd18b"/>
+<rect x="368" y="4" width="170" height="166.5" fill="#7fd18b"/>
+<rect x="538" y="4" width="189" height="166.5" fill="#7fd18b"/>
+<rect x="538" y="170.5" width="189" height="166.5" fill="#7fd18b"/>
+<rect x="538" y="337" width="189" height="155" fill="#7fd18b"/>
+<line x1="4" y1="2.75" x2="4" y2="493.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="193" y1="2.75" x2="193" y2="493.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="368" y1="2.75" x2="368" y2="493.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="538" y1="2.75" x2="538" y2="493.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="727" y1="2.75" x2="727" y2="493.25" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="4" x2="728.25" y2="4" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="170.5" x2="728.25" y2="170.5" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="337" x2="728.25" y2="337" stroke="#000000" stroke-width="2.5"/>
+<line x1="2.75" y1="492" x2="728.25" y2="492" stroke="#000000" stroke-width="2.5"/>
+<text x="98.5" y="69" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#000000">Start</text>
+<text x="632.5" y="456" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#000000">End</text>
+<text x="453" y="282.75" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="90" font-weight="bold" text-anchor="middle" fill="#000000">X</text>
+</svg>
